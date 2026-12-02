@@ -8,39 +8,63 @@ from boaviztapi import config
 
 
 def best_name_matches(name: str, df: pd.DataFrame, threshold: int) -> pd.DataFrame:
-    """Rows whose name ties for the best fuzzy score, or no rows if none passes the threshold."""
-    name = name.lower()
-    score = df["name"].str.lower().apply(lambda x: fuzz.token_set_ratio(x, name))
+    """Rows whose name ties for the best fuzzy score, or no rows if none passes the threshold.
+
+    An exact name (ignoring case) wins on its own: ``token_set_ratio`` scores 100 for every
+    name that contains all the words of another, so "Apple M1" also ties "Apple M1 Pro".
+
+    ``score`` holds one ``token_set_ratio`` (0 to 100) per row of ``df``, with the same index.
+    The returned rows keep the order of ``df``, so the first one is the row ``idxmax`` picks.
+    """
+    name = name.strip().lower()
+    names = df["name"].str.lower()
+    exact = df[names.str.strip() == name]
+    if not exact.empty:
+        return exact.iloc[:1]
+    score = names.apply(lambda x: fuzz.token_set_ratio(x, name))
     max_score = score.max()
     if max_score <= threshold:
         return df.iloc[:0]
     return df[score == max_score]
 
 
-def ambiguous_name_warning(
-    name: str, df: pd.DataFrame, threshold: int, kind: str
-) -> Optional[str]:
-    """Warning for a name that matches several rows equally well, or None if the match is unique."""
-    names = list(best_name_matches(name, df, threshold)["name"])
-    if len(names) < 2:
+class AmbiguousNameError(ValueError):
+    """A name that matches several CPUs or GPUs equally well."""
+
+    def __init__(self, name: str, kind: str, candidates: List[str]):
+        self.name = name
+        self.kind = kind
+        self.candidates = candidates
+        limit = config.ambiguous_name_max_candidates
+        shown = ", ".join(candidates[:limit])
+        if len(candidates) > limit:
+            shown += f" and {len(candidates) - limit} more"
+        super().__init__(
+            f"'{name}' matches {len(candidates)} {kind}s equally well ({shown}). "
+            f"Give the full name of the {kind}."
+        )
+
+
+def _best_name_match(
+    name: str, df: pd.DataFrame, threshold: int, kind: str, unique: bool
+) -> Optional[pd.Series]:
+    matches = best_name_matches(name, df, threshold)
+    if matches.empty:
         return None
-    shown = ", ".join(names[:5])
-    if len(names) > 5:
-        shown += f" and {len(names) - 5} more"
-    return (
-        f"'{name}' matches {len(names)} {kind}s equally well ({shown}). "
-        f"Used '{names[0]}'; give the full name to choose another."
-    )
+    if unique and len(matches) > 1:
+        raise AmbiguousNameError(name, kind, list(matches["name"]))
+    return matches.iloc[0]
 
 
 def fuzzymatch_attr_from_cpu_name(
-    cpu_name: str, df: pd.DataFrame
+    cpu_name: str, df: pd.DataFrame, unique: bool = False
 ) -> Union[Tuple[str, str, str, str, int, int, int, int, str, str], None]:
-    matches = best_name_matches(cpu_name, df, config.cpu_name_fuzzymatch_threshold)
-    if matches.empty:
+    best = _best_name_match(
+        cpu_name, df, config.cpu_name_fuzzymatch_threshold, "CPU", unique
+    )
+    if best is None:
         return None
     else:
-        best = matches.iloc[0]
         best = best.mask(best.isnull(), None)  # replace all NaN by None
 
         def safe_int(x: Optional[float]) -> Optional[int]:
@@ -61,7 +85,7 @@ def fuzzymatch_attr_from_cpu_name(
 
 
 def fuzzymatch_attr_from_gpu_name(
-    gpu_name: str, df: pd.DataFrame
+    gpu_name: str, df: pd.DataFrame, unique: bool = False
 ) -> Union[
     Tuple[
         str,
@@ -82,11 +106,12 @@ def fuzzymatch_attr_from_gpu_name(
     ],
     None,
 ]:
-    matches = best_name_matches(gpu_name, df, config.gpu_name_fuzzymatch_threshold)
-    if matches.empty:
+    best = _best_name_match(
+        gpu_name, df, config.gpu_name_fuzzymatch_threshold, "GPU", unique
+    )
+    if best is None:
         return None
     else:
-        best = matches.iloc[0]
         best = best.mask(best.isnull(), None)  # replace all NaN by None
 
         def safe_float(x: Optional[float]) -> Optional[float]:

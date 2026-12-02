@@ -10,7 +10,6 @@ from boaviztapi.models.consumption_profile import CPUConsumptionProfileModel
 from boaviztapi.models.impact import ImpactFactor
 from boaviztapi.data.archetype import get_component_archetype, get_arch_value
 from boaviztapi.utils.fuzzymatch import (
-    ambiguous_name_warning,
     fuzzymatch_attr_from_cpu_name,
     fuzzymatch_attr_from_pdf,
 )
@@ -18,14 +17,9 @@ from boaviztapi.utils.fuzzymatch import (
 _cpu_specs = pd.read_csv(os.path.join(data_dir, "crowdsourcing/cpu_specs.csv"))
 
 
-def attributes_from_cpu_name(cpu_name: str):
-    return fuzzymatch_attr_from_cpu_name(cpu_name, _cpu_specs)
-
-
-def ambiguous_cpu_name_warning(cpu_name: str):
-    return ambiguous_name_warning(
-        cpu_name, _cpu_specs, config.cpu_name_fuzzymatch_threshold, "CPU"
-    )
+def attributes_from_cpu_name(cpu_name: str, unique: bool = False):
+    """Specs of the best match; with ``unique``, raise AmbiguousNameError on a tie."""
+    return fuzzymatch_attr_from_cpu_name(cpu_name, _cpu_specs, unique)
 
 
 class ComponentCPU(Component):
@@ -162,8 +156,10 @@ class ComponentCPU(Component):
             if self.name.min != self.name.value or self.name.max != self.name.value:
                 compute_min_max = True
 
-            requested_name = self.name.value
-            cpu_attributes = attributes_from_cpu_name(requested_name)
+            # A name the user sent must match one CPU; archetype names keep the first match.
+            cpu_attributes = attributes_from_cpu_name(
+                self.name.value, unique=self.name.is_input()
+            )
             (
                 name,
                 manufacturer,
@@ -268,9 +264,6 @@ class ComponentCPU(Component):
                 self.name.set_completed(
                     name, min=name_min, max=name_max, source="fuzzy match"
                 )
-                warning = ambiguous_cpu_name_warning(requested_name)
-                if warning:
-                    self.name.add_warning(warning)
             if manufacturer is not None:
                 self.manufacturer.set_completed(
                     manufacturer,

@@ -1351,29 +1351,46 @@ async def test_empty_blade():
 
 
 @pytest.mark.asyncio
-async def test_gpu_ambiguous_name_is_flagged():
+async def test_gpu_ambiguous_name_returns_422():
     transport = ASGITransport(app=app)
     async with AsyncClient(transport=transport, base_url="http://test") as ac:
         res = await ac.post(
             "/v1/component/gpu?verbose=true&criteria=gwp", json={"name": "a100"}
         )
 
-    name = res.json()["verbose"]["name"]
-    assert name["value"] == "NVIDIA A100 PCIe 40GB"
-    assert name["warnings"] == [
-        "'a100' matches 2 GPUs equally well (NVIDIA A100 PCIe 40GB, "
-        "NVIDIA A100 SXM4 40GB). "
-        "Used 'NVIDIA A100 PCIe 40GB'; give the full name to choose another."
+    assert res.status_code == 422
+    assert res.json() == {
+        "detail": "'a100' matches 2 GPUs equally well (NVIDIA A100 PCIe 40GB, "
+        "NVIDIA A100 SXM4 40GB). Give the full name of the GPU.",
+        "candidates": ["NVIDIA A100 PCIe 40GB", "NVIDIA A100 SXM4 40GB"],
+    }
+
+
+@pytest.mark.asyncio
+async def test_cpu_ambiguous_name_returns_422():
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as ac:
+        res = await ac.post(
+            "/v1/component/cpu?verbose=true&criteria=gwp",
+            json={"name": "xeon e5-2670"},
+        )
+
+    assert res.status_code == 422
+    assert res.json()["candidates"] == [
+        "Intel Xeon E5-2670",
+        "Intel Xeon E5-2670 V3",
+        "Intel Xeon E5-2670 v2",
     ]
 
 
 @pytest.mark.asyncio
-async def test_gpu_exact_name_has_no_ambiguity_warning():
+async def test_cpu_exact_name_wins_over_longer_names():
     transport = ASGITransport(app=app)
     async with AsyncClient(transport=transport, base_url="http://test") as ac:
         res = await ac.post(
-            "/v1/component/gpu?verbose=true&criteria=gwp",
-            json={"name": "NVIDIA A100 SXM4 40GB"},
+            "/v1/component/cpu?verbose=true&criteria=gwp",
+            json={"name": "Intel Xeon E5-2670"},
         )
 
-    assert "warnings" not in res.json()["verbose"]["name"]
+    assert res.status_code == 200
+    assert res.json()["verbose"]["name"]["value"] == "Intel Xeon E5-2670"
