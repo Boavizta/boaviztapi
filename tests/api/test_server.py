@@ -78,17 +78,10 @@ async def test_empty_config_server():
             "adp": {
                 "description": "Use of minerals and fossil ressources",
                 "embedded": {
-                    "max": 87.57,
-                    "min": 0.05434,
+                    "max": 2.207,
+                    "min": 0.05431,
                     "value": 0.2,
-                    "warnings": [
-                        "End of life is not included in the calculation",
-                        "Uncertainty from technical "
-                        "characteristics is very "
-                        "important. Results should be "
-                        "interpreted with caution (see "
-                        "min and max values)",
-                    ],
+                    "warnings": ["End of life is not included in the calculation"],
                 },
                 "unit": "kgSbeq",
                 "use": {"max": 0.08897, "min": 1.892e-05, "value": 0.001},
@@ -96,17 +89,10 @@ async def test_empty_config_server():
             "gwp": {
                 "description": "Total climate change",
                 "embedded": {
-                    "max": 3034000.0,
-                    "min": 200.1,
-                    "value": 3000.0,
-                    "warnings": [
-                        "End of life is not included in the calculation",
-                        "Uncertainty from technical "
-                        "characteristics is very "
-                        "important. Results should be "
-                        "interpreted with caution (see "
-                        "min and max values)",
-                    ],
+                    "max": 53560.0,
+                    "min": 198.8,
+                    "value": 2000.0,
+                    "warnings": ["End of life is not included in the calculation"],
                 },
                 "unit": "kgCO2eq",
                 "use": {"max": 301500.0, "min": 32.96, "value": 8000.0},
@@ -114,17 +100,10 @@ async def test_empty_config_server():
             "pe": {
                 "description": "Consumption of primary energy",
                 "embedded": {
-                    "max": 37660000.0,
-                    "min": 2750.0,
-                    "value": 40000.0,
-                    "warnings": [
-                        "End of life is not included in the calculation",
-                        "Uncertainty from technical "
-                        "characteristics is very "
-                        "important. Results should be "
-                        "interpreted with caution (see "
-                        "min and max values)",
-                    ],
+                    "max": 668900.0,
+                    "min": 2734.0,
+                    "value": 20000.0,
+                    "warnings": ["End of life is not included in the calculation"],
                 },
                 "unit": "MJ",
                 "use": {
@@ -231,9 +210,9 @@ async def test_partial_server_1():
             "adp": {
                 "description": "Use of minerals and fossil ressources",
                 "embedded": {
-                    "max": 6.674,
-                    "min": 0.1128,
-                    "value": 0.2,
+                    "max": 0.2857,
+                    "min": 0.09347,
+                    "value": 0.14,
                     "warnings": ["End of life is not included in the calculation"],
                 },
                 "unit": "kgSbeq",
@@ -242,15 +221,10 @@ async def test_partial_server_1():
             "gwp": {
                 "description": "Total climate change",
                 "embedded": {
-                    "max": 225200.0,
-                    "min": 1181.0,
-                    "value": 1000.0,
-                    "warnings": [
-                        "End of life is not included in the calculation",
-                        "Uncertainty from technical characteristics is very "
-                        "important. Results should be interpreted "
-                        "with caution (see min and max values)",
-                    ],
+                    "max": 2117.0,
+                    "min": 505.0,
+                    "value": 900.0,
+                    "warnings": ["End of life is not included in the calculation"],
                 },
                 "unit": "kgCO2eq",
                 "use": {"max": 36840.0, "min": 88.75, "value": 7000.0},
@@ -258,15 +232,10 @@ async def test_partial_server_1():
             "pe": {
                 "description": "Consumption of primary energy",
                 "embedded": {
-                    "max": 2796000.0,
-                    "min": 14800.0,
-                    "value": 20000.0,
-                    "warnings": [
-                        "End of life is not included in the calculation",
-                        "Uncertainty from technical characteristics is very "
-                        "important. Results should be interpreted "
-                        "with caution (see min and max values)",
-                    ],
+                    "max": 27690.0,
+                    "min": 6412.0,
+                    "value": 12000.0,
+                    "warnings": ["End of life is not included in the calculation"],
                 },
                 "unit": "MJ",
                 "use": {
@@ -311,9 +280,9 @@ async def test_partial_server_2():
             "adp": {
                 "description": "Use of minerals and fossil ressources",
                 "embedded": {
-                    "max": 0.5086,
-                    "min": 0.2493,
-                    "value": 0.26,
+                    "max": 0.2969,
+                    "min": 0.2492,
+                    "value": 0.256,
                     "warnings": ["End of life is not included in the calculation"],
                 },
                 "unit": "kgSbeq",
@@ -322,9 +291,9 @@ async def test_partial_server_2():
             "gwp": {
                 "description": "Total climate change",
                 "embedded": {
-                    "max": 9758.0,
-                    "min": 902.8,
-                    "value": 1400.0,
+                    "max": 2366.0,
+                    "min": 897.7,
+                    "value": 1200.0,
                     "warnings": ["End of life is not included in the calculation"],
                 },
                 "unit": "kgCO2eq",
@@ -333,9 +302,9 @@ async def test_partial_server_2():
             "pe": {
                 "description": "Consumption of primary energy",
                 "embedded": {
-                    "max": 122400.0,
-                    "min": 12310.0,
-                    "value": 20000.0,
+                    "max": 30640.0,
+                    "min": 12240.0,
+                    "value": 16000.0,
                     "warnings": ["End of life is not included in the calculation"],
                 },
                 "unit": "MJ",
@@ -373,17 +342,10 @@ async def test_partial_server_3():
             "adp": {
                 "description": "Use of minerals and fossil ressources",
                 "embedded": {
-                    "max": 79.3,
+                    "max": 0.7096,
                     "min": 0.2193,
-                    "value": 0.2,
-                    "warnings": [
-                        "End of life is not included in the calculation",
-                        "Uncertainty from technical "
-                        "characteristics is very "
-                        "important. Results should be "
-                        "interpreted with caution (see "
-                        "min and max values)",
-                    ],
+                    "value": 0.24,
+                    "warnings": ["End of life is not included in the calculation"],
                 },
                 "unit": "kgSbeq",
                 "use": {"max": 0.07792, "min": 2.24e-05, "value": 0.001},
@@ -391,17 +353,10 @@ async def test_partial_server_3():
             "gwp": {
                 "description": "Total climate change",
                 "embedded": {
-                    "max": 2752000.0,
+                    "max": 7930.0,
                     "min": 753.9,
                     "value": 900.0,
-                    "warnings": [
-                        "End of life is not included in the calculation",
-                        "Uncertainty from technical "
-                        "characteristics is very "
-                        "important. Results should be "
-                        "interpreted with caution (see "
-                        "min and max values)",
-                    ],
+                    "warnings": ["End of life is not included in the calculation"],
                 },
                 "unit": "kgCO2eq",
                 "use": {"max": 264000.0, "min": 39.03, "value": 7000.0},
@@ -409,17 +364,10 @@ async def test_partial_server_3():
             "pe": {
                 "description": "Consumption of primary energy",
                 "embedded": {
-                    "max": 34160000.0,
+                    "max": 101600.0,
                     "min": 10610.0,
-                    "value": 10000.0,
-                    "warnings": [
-                        "End of life is not included in the calculation",
-                        "Uncertainty from technical "
-                        "characteristics is very "
-                        "important. Results should be "
-                        "interpreted with caution (see "
-                        "min and max values)",
-                    ],
+                    "value": 12000.0,
+                    "warnings": ["End of life is not included in the calculation"],
                 },
                 "unit": "MJ",
                 "use": {
@@ -451,17 +399,10 @@ async def test_custom_usage_1():
             "adp": {
                 "description": "Use of minerals and fossil ressources",
                 "embedded": {
-                    "max": 21.95,
+                    "max": 0.5534,
                     "min": 0.01362,
-                    "value": 0.06,
-                    "warnings": [
-                        "End of life is not included in the calculation",
-                        "Uncertainty from technical "
-                        "characteristics is very "
-                        "important. Results should be "
-                        "interpreted with caution (see "
-                        "min and max values)",
-                    ],
+                    "value": 0.05,
+                    "warnings": ["End of life is not included in the calculation"],
                 },
                 "unit": "kgSbeq",
                 "use": {"max": 4.268e-07, "min": 4.268e-07, "value": 4.268e-07},
@@ -469,9 +410,9 @@ async def test_custom_usage_1():
             "gwp": {
                 "description": "Total climate change",
                 "embedded": {
-                    "max": 760800.0,
-                    "min": 50.16,
-                    "value": 800.0,
+                    "max": 13430.0,
+                    "min": 49.84,
+                    "value": 500.0,
                     "warnings": [
                         "End of life is not included in the calculation",
                         "Uncertainty from technical "
@@ -487,17 +428,10 @@ async def test_custom_usage_1():
             "pe": {
                 "description": "Consumption of primary energy",
                 "embedded": {
-                    "max": 9442000.0,
-                    "min": 689.3,
-                    "value": 10000.0,
-                    "warnings": [
-                        "End of life is not included in the calculation",
-                        "Uncertainty from technical "
-                        "characteristics is very "
-                        "important. Results should be "
-                        "interpreted with caution (see "
-                        "min and max values)",
-                    ],
+                    "max": 167700.0,
+                    "min": 685.4,
+                    "value": 6000.0,
+                    "warnings": ["End of life is not included in the calculation"],
                 },
                 "unit": "MJ",
                 "use": {"max": 99.17, "min": 99.17, "value": 99.17},
@@ -566,9 +500,9 @@ async def test_dellR740_server():
                 "gwp": {
                     "description": "Total climate change",
                     "embedded": {
-                        "max": 1186.0,
-                        "min": 760.6,
-                        "value": 950.0,
+                        "max": 2066.0,
+                        "min": 643.4,
+                        "value": 1200.0,
                         "warnings": ["End of life is not included in the calculation"],
                     },
                     "unit": "kgCO2eq",
