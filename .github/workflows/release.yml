@@ -14,7 +14,7 @@ jobs:
       matrix:
         python-version: ["3.11", "3.12", "3.13", "3.14"]
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Set up Python ${{ matrix.python-version }}
       uses: actions/setup-python@v7
@@ -34,7 +34,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: compat-tests
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Set up Python
       uses: actions/setup-python@v7
@@ -67,7 +67,7 @@ jobs:
             file: docs/Dockerfile
             image: ghcr.io/boavizta/boaviztapi-doc
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Login to GitHub Container Registry
       uses: docker/login-action@v4
