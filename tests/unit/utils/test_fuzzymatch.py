@@ -1,4 +1,7 @@
+from boaviztapi import config
 from boaviztapi.utils.fuzzymatch import (
+    AmbiguousNameError,
+    best_name_matches,
     fuzzymatch_attr_from_pdf,
     fuzzymatch_attr_from_cpu_name,
     fuzzymatch_attr_from_gpu_name,
@@ -301,6 +304,63 @@ def test_fuzzymatch_attr_from_gpu_name(
 
 def test_fuzzymatch_gpu_not_found(gpu_specs_dataframe):
     assert fuzzymatch_attr_from_gpu_name("xyznotgpu123", gpu_specs_dataframe) is None
+
+
+def test_best_name_matches_returns_every_tie(gpu_specs_dataframe):
+    matches = best_name_matches("a100", gpu_specs_dataframe, 60)
+    assert list(matches["name"]) == ["NVIDIA A100 PCIe 40GB", "NVIDIA A100 SXM4 40GB"]
+    # Without unique=True (archetype references), the first tie is still picked.
+    assert fuzzymatch_attr_from_gpu_name("a100", gpu_specs_dataframe)[0] == (
+        "NVIDIA A100 PCIe 40GB"
+    )
+
+
+@pytest.mark.parametrize(
+    "cpu_name, expected",
+    [
+        ("Intel Xeon E5-2670", "Intel Xeon E5-2670"),
+        ("intel xeon e5-2670 v2", "Intel Xeon E5-2670 v2"),
+    ],
+)
+def test_best_name_matches_prefers_the_exact_name(cpu_dataframe, cpu_name, expected):
+    # "Intel Xeon E5-2670" is contained in its v2 and V3, so all three score 100.
+    matches = best_name_matches(cpu_name, cpu_dataframe, 60)
+    assert list(matches["name"]) == [expected]
+
+
+def test_unique_match_raises_on_a_tie(gpu_specs_dataframe):
+    with pytest.raises(AmbiguousNameError) as error:
+        fuzzymatch_attr_from_gpu_name("a100", gpu_specs_dataframe, unique=True)
+
+    assert error.value.candidates == ["NVIDIA A100 PCIe 40GB", "NVIDIA A100 SXM4 40GB"]
+    assert str(error.value) == (
+        "'a100' matches 2 GPUs equally well (NVIDIA A100 PCIe 40GB, "
+        "NVIDIA A100 SXM4 40GB). Give the full name of the GPU."
+    )
+
+
+@pytest.mark.parametrize("gpu_name", ["NVIDIA A100 SXM4 40GB", "h100"])
+def test_unique_match_without_a_tie(gpu_specs_dataframe, gpu_name):
+    assert fuzzymatch_attr_from_gpu_name(gpu_name, gpu_specs_dataframe, unique=True)
+
+
+def test_unique_match_without_any_match(gpu_specs_dataframe):
+    assert (
+        fuzzymatch_attr_from_gpu_name("xyznotgpu123", gpu_specs_dataframe, unique=True)
+        is None
+    )
+
+
+def test_ambiguous_name_error_lists_up_to_the_configured_limit(
+    cpu_dataframe, monkeypatch
+):
+    monkeypatch.setattr(config, "ambiguous_name_max_candidates", 3)
+    with pytest.raises(AmbiguousNameError) as error:
+        fuzzymatch_attr_from_cpu_name("ryzen 9", cpu_dataframe, unique=True)
+
+    assert len(error.value.candidates) == 24
+    assert str(error.value).startswith("'ryzen 9' matches 24 CPUs equally well (")
+    assert "and 21 more)" in str(error.value)
 
 
 # --- fuzzymatch_cloud_instance_name ---

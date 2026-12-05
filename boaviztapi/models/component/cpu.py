@@ -17,8 +17,9 @@ from boaviztapi.utils.fuzzymatch import (
 _cpu_specs = pd.read_csv(os.path.join(data_dir, "crowdsourcing/cpu_specs.csv"))
 
 
-def attributes_from_cpu_name(cpu_name: str):
-    return fuzzymatch_attr_from_cpu_name(cpu_name, _cpu_specs)
+def attributes_from_cpu_name(cpu_name: str, unique: bool = False):
+    """Specs of the best match; with ``unique``, raise AmbiguousNameError on a tie."""
+    return fuzzymatch_attr_from_cpu_name(cpu_name, _cpu_specs, unique)
 
 
 class ComponentCPU(Component):
@@ -155,7 +156,10 @@ class ComponentCPU(Component):
             if self.name.min != self.name.value or self.name.max != self.name.value:
                 compute_min_max = True
 
-            cpu_attributes = attributes_from_cpu_name(self.name.value)
+            # A name the user sent must match one CPU; archetype names keep the first match.
+            cpu_attributes = attributes_from_cpu_name(
+                self.name.value, unique=self.name.is_input()
+            )
             (
                 name,
                 manufacturer,
