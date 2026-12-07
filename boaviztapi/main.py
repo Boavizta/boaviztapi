@@ -24,9 +24,10 @@ from boaviztapi.routers.server_router import server_router
 from boaviztapi.routers.cloud_router import cloud_router
 from boaviztapi.routers.terminal_router import terminal_router
 from boaviztapi.routers.utils_router import utils_router
+from boaviztapi.utils.fuzzymatch import AmbiguousNameError
 from boaviztapi.utils.get_version import get_version_from_pyproject
 
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 
 # Serverless frameworks adds a 'stage' prefix to the route used to serve applications
 # We have to manage it to expose openapi doc on aws and generate proper links.
@@ -76,6 +77,18 @@ async def catch_exceptions_middleware(request: Request, call_next):
 
 
 app.middleware("http")(catch_exceptions_middleware)
+
+
+@app.exception_handler(AmbiguousNameError)
+async def ambiguous_name_handler(request: Request, exc: AmbiguousNameError):
+    return JSONResponse(
+        status_code=422,
+        content={
+            "detail": str(exc),
+            "candidates": exc.candidates[: config.ambiguous_name_max_candidates],
+        },
+    )
+
 
 app.add_middleware(
     CORSMiddleware,

@@ -88,7 +88,7 @@ async def utils_get_all_case_type():
 
 @utils_router.get("/name_to_cpu", description=name_to_cpu)
 async def name_to_cpu(cpu_name: str = Query(examples=["Intel Core i7-9700K"])):
-    cpu_attributes = attributes_from_cpu_name(cpu_name)
+    cpu_attributes = attributes_from_cpu_name(cpu_name, unique=True)
     if cpu_attributes is not None:
         (
             name,
@@ -125,7 +125,7 @@ async def utils_get_all_cpu_name():
 
 @utils_router.get("/name_to_gpu", description=name_to_gpu)
 async def utils_name_to_gpu(gpu_name: str = Query(examples=["NVIDIA A100 80GB SXM"])):
-    gpu_attributes = attributes_from_gpu_name(gpu_name)
+    gpu_attributes = attributes_from_gpu_name(gpu_name, unique=True)
     if gpu_attributes is not None:
         (
             name,

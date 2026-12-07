@@ -19,8 +19,9 @@ _gpu_specs = pd.read_csv(os.path.join(data_dir, "crowdsourcing/gpu_specs.csv"))
 _default_gpu_archetype = get_component_archetype(config.default_gpu, "gpu")
 
 
-def attributes_from_gpu_name(gpu_name: str):
-    return fuzzymatch_attr_from_gpu_name(gpu_name, _gpu_specs)
+def attributes_from_gpu_name(gpu_name: str, unique: bool = False):
+    """Specs of the best match; with ``unique``, raise AmbiguousNameError on a tie."""
+    return fuzzymatch_attr_from_gpu_name(gpu_name, _gpu_specs, unique)
 
 
 _KERF = 0.2  # in mm
@@ -228,7 +229,10 @@ class ComponentGPU(Component):
     def _complete_from_name(self):
         if self.name.has_value() and not self.name_completion:
             self.name_completion = True
-            gpu_attributes = attributes_from_gpu_name(self.name.value)
+            # A name the user sent must match one GPU; archetype names keep the first match.
+            gpu_attributes = attributes_from_gpu_name(
+                self.name.value, unique=self.name.is_input()
+            )
             (
                 name,
                 manufacturer,

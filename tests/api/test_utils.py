@@ -212,3 +212,27 @@ async def test_get_all_gpu_names():
         assert res.status_code == 200
         assert isinstance(res.json(), list)
         assert "NVIDIA H100 SXM 80GB" in res.json()
+
+
+@pytest.mark.asyncio
+async def test_name_to_gpu_ambiguous_name_returns_422():
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as ac:
+        res = await ac.get("/v1/utils/name_to_gpu?gpu_name=a100")
+
+    assert res.status_code == 422
+    assert res.json()["candidates"] == [
+        "NVIDIA A100 PCIe 40GB",
+        "NVIDIA A100 SXM4 40GB",
+    ]
+
+
+@pytest.mark.asyncio
+async def test_name_to_cpu_ambiguous_name_returns_422():
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as ac:
+        res = await ac.get("/v1/utils/name_to_cpu?cpu_name=ryzen+9")
+
+    assert res.status_code == 422
+    assert len(res.json()["candidates"]) == 5
+    assert "and 19 more" in res.json()["detail"]

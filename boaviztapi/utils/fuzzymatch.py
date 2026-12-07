@@ -7,16 +7,68 @@ from typing import List, Optional, Tuple, Union
 from boaviztapi import config
 
 
-def fuzzymatch_attr_from_cpu_name(
-    cpu_name: str, df: pd.DataFrame
-) -> Union[Tuple[str, str, str, str, int, int, int, int, str, str], None]:
-    cpu_name = cpu_name.lower()
-    score = df["name"].str.lower().apply(lambda x: fuzz.token_set_ratio(x, cpu_name))
+def best_name_matches(name: str, df: pd.DataFrame, threshold: int) -> pd.DataFrame:
+    """Rows whose name ties for the best fuzzy score, or no rows if none passes the threshold.
+
+    An exact name (ignoring case) wins on its own: ``token_set_ratio`` scores 100 for every
+    name that contains all the words of another, so "Apple M1" also ties "Apple M1 Pro".
+
+    ``score`` holds one ``token_set_ratio`` (0 to 100) per row of ``df``, with the same index.
+    The returned rows keep the order of ``df``, so the first one is the row ``idxmax`` picks.
+    """
+    name = name.strip().lower()
+    names = df["name"].str.lower()
+    exact = df[names.str.strip() == name]
+    if not exact.empty:
+        return exact.iloc[:1]
+    score = names.apply(lambda x: fuzz.token_set_ratio(x, name))
     max_score = score.max()
-    if max_score <= config.cpu_name_fuzzymatch_threshold:
+    if max_score <= threshold:
+        return df.iloc[:0]
+    return df[score == max_score]
+
+
+class AmbiguousNameError(ValueError):
+    """A name that matches several CPUs or GPUs equally well."""
+
+    def __init__(self, name: str, kind: str, candidates: List[str]):
+        self.name = name
+        self.kind = kind
+        self.candidates = candidates
+        limit = config.ambiguous_name_max_candidates
+        shown = ", ".join(candidates[:limit])
+        if len(candidates) > limit:
+            shown += f" and {len(candidates) - limit} more"
+        super().__init__(
+            f"'{name}' matches {len(candidates)} {kind}s equally well ({shown}). "
+            f"Give the full name of the {kind}."
+        )
+
+
+def best_name_match(
+    name: str, df: pd.DataFrame, threshold: int, kind: str, unique: bool
+) -> Optional[pd.Series]:
+    """Best row for name, or None if nothing passes the threshold.
+
+    With ``unique``, a tie raises AmbiguousNameError instead of returning the first row.
+    """
+    matches = best_name_matches(name, df, threshold)
+    if matches.empty:
+        return None
+    if unique and len(matches) > 1:
+        raise AmbiguousNameError(name, kind, list(matches["name"]))
+    return matches.iloc[0]
+
+
+def fuzzymatch_attr_from_cpu_name(
+    cpu_name: str, df: pd.DataFrame, unique: bool = False
+) -> Union[Tuple[str, str, str, str, int, int, int, int, str, str], None]:
+    best = best_name_match(
+        cpu_name, df, config.cpu_name_fuzzymatch_threshold, "CPU", unique
+    )
+    if best is None:
         return None
     else:
-        best = df.iloc[score.idxmax()]
         best = best.mask(best.isnull(), None)  # replace all NaN by None
 
         def safe_int(x: Optional[float]) -> Optional[int]:
@@ -37,7 +89,7 @@ def fuzzymatch_attr_from_cpu_name(
 
 
 def fuzzymatch_attr_from_gpu_name(
-    gpu_name: str, df: pd.DataFrame
+    gpu_name: str, df: pd.DataFrame, unique: bool = False
 ) -> Union[
     Tuple[
         str,
@@ -58,13 +110,12 @@ def fuzzymatch_attr_from_gpu_name(
     ],
     None,
 ]:
-    gpu_name = gpu_name.lower()
-    score = df["name"].str.lower().apply(lambda x: fuzz.token_set_ratio(x, gpu_name))
-    max_score = score.max()
-    if max_score <= config.gpu_name_fuzzymatch_threshold:
+    best = best_name_match(
+        gpu_name, df, config.gpu_name_fuzzymatch_threshold, "GPU", unique
+    )
+    if best is None:
         return None
     else:
-        best = df.iloc[score.idxmax()]
         best = best.mask(best.isnull(), None)  # replace all NaN by None
 
         def safe_float(x: Optional[float]) -> Optional[float]:
