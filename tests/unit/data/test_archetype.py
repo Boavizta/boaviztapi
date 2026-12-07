@@ -40,9 +40,6 @@ EXPECTED_ARCHETYPE = {
     "manufacturer": {"default": "Dell"},
 }
 
-# server_with_space.csv is a whitespace-trimming fixture that intentionally
-# keeps the legacy columns (CPU.vcpu, RAM.density, SSD.density), so its
-# dellR740 row still parses with those keys.
 EXPECTED_ARCHETYPE_FAULTY_CSV = {
     "CASE": {"case_type": {"default": "rack"}},
     "CPU": {
