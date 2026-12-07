@@ -1030,15 +1030,15 @@ async def test_empty_usage_ovh_b3_8():
     test = CloudTest(
         CloudInstanceRequest("ovhcloud", "b3-8"),
         ADPImpact(
-            ImpactOutput(0.002222, 0.001645, 0.0019, END_OF_LIFE_WARNING),
+            ImpactOutput(0.002999, 0.001822, 0.0023, END_OF_LIFE_WARNING),
             ImpactOutput(0.0001612, 1.301e-06, 2e-05),
         ),
         GWPImpact(
-            ImpactOutput(10.81, 8.792, 10.0, END_OF_LIFE_WARNING),
+            ImpactOutput(37.94, 14.95, 23.0, END_OF_LIFE_WARNING),
             ImpactOutput(546.4, 2.267, 130.0),
         ),
         PEImpact(
-            ImpactOutput(145.8, 116.2, 135.0, END_OF_LIFE_WARNING),
+            ImpactOutput(482.4, 192.7, 300.0, END_OF_LIFE_WARNING),
             ImpactOutput(284200.0, 1.282, 5000.0, UNCERTAINTY_WARNING),
         ),
     )
