@@ -45,9 +45,13 @@ class AmbiguousNameError(ValueError):
         )
 
 
-def _best_name_match(
+def best_name_match(
     name: str, df: pd.DataFrame, threshold: int, kind: str, unique: bool
 ) -> Optional[pd.Series]:
+    """Best row for name, or None if nothing passes the threshold.
+
+    With ``unique``, a tie raises AmbiguousNameError instead of returning the first row.
+    """
     matches = best_name_matches(name, df, threshold)
     if matches.empty:
         return None
@@ -59,7 +63,7 @@ def _best_name_match(
 def fuzzymatch_attr_from_cpu_name(
     cpu_name: str, df: pd.DataFrame, unique: bool = False
 ) -> Union[Tuple[str, str, str, str, int, int, int, int, str, str], None]:
-    best = _best_name_match(
+    best = best_name_match(
         cpu_name, df, config.cpu_name_fuzzymatch_threshold, "CPU", unique
     )
     if best is None:
@@ -106,7 +110,7 @@ def fuzzymatch_attr_from_gpu_name(
     ],
     None,
 ]:
-    best = _best_name_match(
+    best = best_name_match(
         gpu_name, df, config.gpu_name_fuzzymatch_threshold, "GPU", unique
     )
     if best is None:
