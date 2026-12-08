@@ -3,7 +3,7 @@ import os
 import pandas as pd
 from fastapi import APIRouter, HTTPException, Query
 
-from boaviztapi import data_dir
+from boaviztapi import config, data_dir
 from boaviztapi.dto.component.cpu import CPU
 from boaviztapi.dto.component.gpu import GPU
 from boaviztapi.models import impact
@@ -26,6 +26,7 @@ from boaviztapi.routers.openapi_doc.descriptions import (
 )
 from boaviztapi.data.factor_provider import get_available_countries
 from boaviztapi.data.archetype import list_cloud_regions
+from boaviztapi.utils.fuzzymatch import fuzzymatch_name_candidates
 from boaviztapi.utils.get_version import get_version_from_pyproject
 
 utils_router = APIRouter(prefix="/v1/utils", tags=["utils"])
@@ -88,6 +89,22 @@ async def utils_get_all_case_type():
 
 @utils_router.get("/name_to_cpu", description=name_to_cpu)
 async def name_to_cpu(cpu_name: str = Query(examples=["Intel Core i7-9700K"])):
+    candidates = fuzzymatch_name_candidates(
+        cpu_name, _cpu_specs, config.cpu_name_fuzzymatch_threshold
+    )
+    if not candidates:
+        raise HTTPException(
+            status_code=404,
+            detail=f"CPU name {cpu_name} is not found in our database",
+        )
+    if len(candidates) > 1:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                f"CPU name {cpu_name} is ambiguous, it matches several CPUs: "
+                f"{', '.join(candidates)}. Please use a more specific name."
+            ),
+        )
     cpu_attributes = attributes_from_cpu_name(cpu_name)
     if cpu_attributes is not None:
         (
@@ -113,7 +130,8 @@ async def name_to_cpu(cpu_name: str = Query(examples=["Intel Core i7-9700K"])):
         )
     else:
         raise HTTPException(
-            status_code=404, detail=f"CPU name {cpu_name} is not found in our database"
+            status_code=404,
+            detail=f"CPU name {cpu_name} is not found in our database",
         )
 
 
@@ -125,6 +143,22 @@ async def utils_get_all_cpu_name():
 
 @utils_router.get("/name_to_gpu", description=name_to_gpu)
 async def utils_name_to_gpu(gpu_name: str = Query(examples=["NVIDIA A100 80GB SXM"])):
+    candidates = fuzzymatch_name_candidates(
+        gpu_name, _gpu_specs, config.gpu_name_fuzzymatch_threshold
+    )
+    if not candidates:
+        raise HTTPException(
+            status_code=404,
+            detail=f"GPU name {gpu_name} is not found in our database",
+        )
+    if len(candidates) > 1:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                f"GPU name {gpu_name} is ambiguous, it matches several GPUs: "
+                f"{', '.join(candidates)}. Please use a more specific name."
+            ),
+        )
     gpu_attributes = attributes_from_gpu_name(gpu_name)
     if gpu_attributes is not None:
         (
@@ -162,7 +196,8 @@ async def utils_name_to_gpu(gpu_name: str = Query(examples=["NVIDIA A100 80GB SX
         )
     else:
         raise HTTPException(
-            status_code=404, detail=f"GPU name {gpu_name} is not found in our database"
+            status_code=404,
+            detail=f"GPU name {gpu_name} is not found in our database",
         )
 
 

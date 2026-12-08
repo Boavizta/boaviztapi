@@ -89,6 +89,24 @@ def fuzzymatch_attr_from_gpu_name(
         )
 
 
+def fuzzymatch_name_candidates(
+    name: str, df: pd.DataFrame, threshold: int
+) -> List[str]:
+    """Names in df tied for the best fuzzymatch score against name.
+
+    Returns an empty list when the best score does not exceed threshold
+    (nothing matches), one name for an unambiguous match, and several
+    names when the best score is shared (ambiguous query, e.g. "h100"
+    matches every H100 variant equally well).
+    """
+    lowered = name.lower()
+    score = df["name"].str.lower().apply(lambda x: fuzz.token_set_ratio(x, lowered))
+    max_score = score.max()
+    if max_score <= threshold:
+        return []
+    return sorted(df.loc[score == max_score, "name"].unique().tolist())
+
+
 def fuzzymatch_attr_from_pdf(name: str, attr: str, pdf: pd.DataFrame) -> Optional[str]:
     name_list = list(pdf[attr].unique())
 
@@ -99,7 +117,7 @@ def fuzzymatch_attr_from_pdf(name: str, attr: str, pdf: pd.DataFrame) -> Optiona
 
 
 def _canonical_forms(name: str) -> set[str]:
-    """All separator/case variants of a name for parallel normalisation matching."""
+    """All separator/case variants of a name for parallel normalization matching."""
     base = name.strip().lower()
     if base.startswith("standard_"):
         base = base[len("standard_") :]

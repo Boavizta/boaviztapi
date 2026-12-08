@@ -205,6 +205,27 @@ async def test_complete_gpu_from_name_not_found():
 
 
 @pytest.mark.asyncio
+async def test_complete_gpu_from_name_ambiguous():
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as ac:
+        res = await ac.get("/v1/utils/name_to_gpu?gpu_name=a100")
+        assert res.status_code == 400
+        detail = res.json()["detail"]
+        assert "ambiguous" in detail
+        assert "NVIDIA A100 PCIe 40GB" in detail
+        assert "NVIDIA A100 SXM4 40GB" in detail
+
+
+@pytest.mark.asyncio
+async def test_complete_cpu_from_name_ambiguous():
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as ac:
+        res = await ac.get("/v1/utils/name_to_cpu?cpu_name=epyc")
+        assert res.status_code == 400
+        assert "ambiguous" in res.json()["detail"]
+
+
+@pytest.mark.asyncio
 async def test_get_all_gpu_names():
     transport = ASGITransport(app=app)
     async with AsyncClient(transport=transport, base_url="http://test") as ac:
