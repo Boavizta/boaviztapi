@@ -504,7 +504,9 @@ async def component_impact_bottom_up(
     if verbose:
         return {
             "impacts": impacts,
-            "verbose": verbose_component(component=component, duration=duration),
+            "verbose": verbose_component(
+                component=component, selected_criteria=criteria, duration=duration
+            ),
         }
     return {"impacts": impacts}
 
