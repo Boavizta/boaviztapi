@@ -9,7 +9,6 @@ from fastapi import FastAPI
 from fastapi.openapi.utils import get_openapi
 from mangum import Mangum
 from starlette.requests import Request
-from starlette.responses import Response
 import contextlib
 import time
 import threading
@@ -73,7 +72,7 @@ async def catch_exceptions_middleware(request: Request, call_next):
             e.__suppress_context__ = True
 
         _logger.exception(str(e), exc_info=e)
-        return Response("Internal Server Error", status_code=500)
+        return JSONResponse({"detail": "Internal Server Error"}, status_code=500)
 
 
 app.middleware("http")(catch_exceptions_middleware)
