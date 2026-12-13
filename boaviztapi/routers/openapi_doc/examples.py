@@ -110,6 +110,16 @@ cpu_consumption_profiles = {
     ],
 }
 
+iot_device = {
+    "functional_blocks": [
+        {"type": "casing", "hsl_level": "HSL-1"},
+        {"type": "pcb", "hsl_level": "HSL-1"},
+        {"type": "processing", "hsl_level": "HSL-1"},
+        {"type": "connectivity", "hsl_level": "HSL-2"},
+    ],
+    "usage": {"avg_power": 0.5, "use_time_ratio": 1, "usage_location": "FRA"},
+}
+
 end_user_terminal = {
     "usage": {
         "use_time_ratio": 0.3,
