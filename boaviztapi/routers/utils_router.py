@@ -4,7 +4,7 @@ import pandas as pd
 from fastapi import APIRouter, HTTPException, Query
 
 from boaviztapi import data_dir
-from boaviztapi.routers.openapi_doc.responses import NOT_FOUND
+from boaviztapi.routers.openapi_doc.responses import NOT_FOUND, AMBIGUOUS_NAME
 from boaviztapi.dto.component.cpu import CPU
 from boaviztapi.dto.component.gpu import GPU
 from boaviztapi.models import impact
@@ -108,7 +108,10 @@ async def utils_get_all_case_type():
 
 
 @utils_router.get(
-    "/name_to_cpu", description=name_to_cpu, responses=NOT_FOUND, response_model=CPU
+    "/name_to_cpu",
+    description=name_to_cpu,
+    responses={**NOT_FOUND, **AMBIGUOUS_NAME},
+    response_model=CPU,
 )
 async def name_to_cpu(cpu_name: str = Query(examples=["Intel Core i7-9700K"])):
     cpu_attributes = attributes_from_cpu_name(cpu_name, unique=True)
@@ -147,7 +150,10 @@ async def utils_get_all_cpu_name():
 
 
 @utils_router.get(
-    "/name_to_gpu", description=name_to_gpu, responses=NOT_FOUND, response_model=GPU
+    "/name_to_gpu",
+    description=name_to_gpu,
+    responses={**NOT_FOUND, **AMBIGUOUS_NAME},
+    response_model=GPU,
 )
 async def utils_name_to_gpu(gpu_name: str = Query(examples=["NVIDIA A100 80GB SXM"])):
     gpu_attributes = attributes_from_gpu_name(gpu_name, unique=True)

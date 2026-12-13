@@ -103,3 +103,35 @@ async def test_impact_responses_have_warnings_and_verbose_only_on_demand():
                 assert ("verbose" in body) is verbose, path
                 checked += 1
     assert checked == 2 * (len(impact_paths()) - len(SKIP_IMPACT))
+
+
+AMBIGUOUS_NAME_ROUTES = [
+    ("post", "/v1/component/cpu", {"name": "xeon e5-2670"}),
+    ("post", "/v1/component/gpu", {"name": "a100"}),
+    ("post", "/v1/server/", {"configuration": {"cpu": {"name": "xeon e5-2670"}}}),
+    ("get", "/v1/utils/name_to_cpu?cpu_name=xeon e5-2670", None),
+    ("get", "/v1/utils/name_to_gpu?gpu_name=a100", None),
+]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("method, url, body", AMBIGUOUS_NAME_ROUTES)
+async def test_ambiguous_name_422_is_documented(method, url, body):
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as ac:
+        if method == "post":
+            res = await ac.post(url, json=body)
+        else:
+            res = await ac.get(url)
+    assert res.status_code == 422
+    assert set(res.json()) == {"detail", "candidates"}
+
+    path = url.split("?")[0]
+    schema = app.openapi()["paths"][path][method]["responses"]["422"]["content"][
+        "application/json"
+    ]["schema"]
+    validation, ambiguous = schema["anyOf"]
+    assert validation == {"$ref": "#/components/schemas/HTTPValidationError"}
+    assert ambiguous["title"] == "AmbiguousName"
+    assert set(ambiguous["required"]) == {"detail", "candidates"}
+    assert "HTTPValidationError" in app.openapi()["components"]["schemas"]
