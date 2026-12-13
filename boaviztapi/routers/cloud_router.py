@@ -7,6 +7,7 @@ from fastapi import APIRouter, Query, Body, HTTPException
 
 from boaviztapi.models.impact import Criteria
 from boaviztapi import config, data_dir
+from boaviztapi.routers.params import Duration
 from boaviztapi.dto.device import Cloud
 from boaviztapi.dto.device.device import mapper_cloud_instance
 from boaviztapi.models.services.cloud_instance import ServiceCloudInstance
@@ -65,7 +66,7 @@ async def get_archetype_config(
 async def instance_cloud_impact_from_configuration(
     cloud_instance: Cloud = Body(None, examples=[cloud_example]),
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
     instance_archetype, warning = resolve_instance_archetype(
@@ -91,7 +92,7 @@ async def instance_cloud_impact_from_model(
         config.default_cloud_instance, examples=[config.default_cloud_instance]
     ),
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
     cloud_instance = Cloud()
@@ -129,7 +130,7 @@ async def server_get_all_provider_name():
 async def cloud_instance_impact(
     cloud_instance: ServiceCloudInstance,
     verbose: bool,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     criteria: List[Criteria] = Query(config.default_criteria),
     warning: Optional[str] = None,
 ) -> dict:

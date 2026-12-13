@@ -1,10 +1,11 @@
 import os
-from typing import List, Optional
+from typing import List
 
 from fastapi import APIRouter, Body, HTTPException, Query
 
 from boaviztapi.models.impact import Criteria
 from boaviztapi import config, data_dir
+from boaviztapi.routers.params import Duration
 from boaviztapi.dto.device import Server
 from boaviztapi.dto.device.device import mapper_server
 from boaviztapi.models.device import Device
@@ -44,7 +45,7 @@ async def get_archetype_config(
 async def server_impact_from_model(
     archetype: str = config.default_server,
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
     archetype_config = get_server_archetype(archetype)
@@ -63,7 +64,7 @@ async def server_impact_from_model(
 async def server_impact_from_configuration(
     server: Server = Body(None, openapi_examples=server_configuration_examples_openapi),
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     archetype: str = config.default_server,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
@@ -82,7 +83,7 @@ async def server_impact_from_configuration(
 async def server_impact(
     device: Device,
     verbose: bool,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     criteria: List[Criteria] = Query(config.default_criteria),
 ) -> dict:
     if duration is None:

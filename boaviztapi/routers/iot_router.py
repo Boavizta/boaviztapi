@@ -1,11 +1,12 @@
 import os
-from typing import Optional, List
+from typing import List
 
 import pandas as pd
 from fastapi import APIRouter, Body, Query, HTTPException
 
 from boaviztapi.models.impact import Criteria
 from boaviztapi import config, data_dir
+from boaviztapi.routers.params import Duration
 from boaviztapi.dto.device.iot import IoT, mapper_iot_device
 from boaviztapi.data.archetype import get_iot_device_archetype
 from boaviztapi.compute.impacts_computation import compute_impacts
@@ -34,7 +35,7 @@ async def get_archetype_config(
 async def iot_device_impact_from_configuration(
     iot: IoT = Body(None, examples=[""]),
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     archetype: str = config.default_iot_device,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
@@ -51,7 +52,7 @@ async def iot_device_impact_from_configuration(
 async def iot_device_impact_from_model(
     archetype: str = config.default_iot_device,
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
     return await device_iot_impact(
@@ -67,7 +68,7 @@ async def device_iot_impact(
     iot_dto: IoT,
     archetype: str,
     verbose: bool,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     criteria: List[Criteria] = Query(config.default_criteria),
 ) -> dict:
     archetype_config = get_iot_device_archetype(archetype)
