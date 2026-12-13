@@ -25,7 +25,7 @@ from boaviztapi.routers.openapi_doc.descriptions import (
     cloud_regions,
 )
 from boaviztapi.data.factor_provider import get_available_countries
-from boaviztapi.data.archetype import list_cloud_regions
+from boaviztapi.data.archetype import list_cloud_providers, list_cloud_regions
 from boaviztapi.utils.get_version import get_version_from_pyproject
 
 utils_router = APIRouter(prefix="/v1/utils", tags=["utils"])
@@ -52,6 +52,11 @@ async def utils_get_cloud_regions(
         None, description="Cloud provider name (aws, azure, gcp, etc.)"
     ),
 ):
+    if provider is not None and provider not in list_cloud_providers():
+        raise HTTPException(
+            status_code=404,
+            detail=f"No available data for this cloud provider ({provider})",
+        )
     return list_cloud_regions(provider)
 
 
