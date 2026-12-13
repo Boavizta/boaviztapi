@@ -63,7 +63,7 @@ async def get_archetype_config(
 
 @cloud_router.post("/instance", description=cloud_provider_description)
 async def instance_cloud_impact_from_configuration(
-    cloud_instance: Cloud = Body(None, examples=[cloud_example]),
+    cloud_instance: Cloud = Body(..., examples=[cloud_example]),
     verbose: bool = True,
     duration: Optional[float] = config.default_duration,
     criteria: List[Criteria] = Query(config.default_criteria),

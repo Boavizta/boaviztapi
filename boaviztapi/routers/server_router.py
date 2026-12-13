@@ -61,7 +61,7 @@ async def server_impact_from_model(
 
 @server_router.post("/", description=server_impact_by_config_description)
 async def server_impact_from_configuration(
-    server: Server = Body(None, openapi_examples=server_configuration_examples_openapi),
+    server: Server = Body(..., openapi_examples=server_configuration_examples_openapi),
     verbose: bool = True,
     duration: Optional[float] = config.default_duration,
     archetype: str = config.default_server,

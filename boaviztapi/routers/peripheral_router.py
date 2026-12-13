@@ -53,7 +53,7 @@ async def monitor_get_archetype_config(
 
 @peripheral_router.post("/monitor", description=peripheral_description)
 async def monitor_impact_from_configuration(
-    monitor: Monitor = Body(None, examples=[end_user_terminal]),
+    monitor: Monitor = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
     duration: Optional[float] = config.default_duration,
     archetype: str = config.default_monitor,
@@ -102,7 +102,7 @@ async def usb_stick_get_archetype_config(
 
 @peripheral_router.post("/usb_stick", description=peripheral_description)
 async def usb_stick_impact_from_configuration(
-    usb_stick: UsbStick = Body(None, examples=[end_user_terminal]),
+    usb_stick: UsbStick = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
     duration: Optional[float] = config.default_duration,
     archetype: str = config.default_usb_stick,
@@ -151,7 +151,7 @@ async def external_ssd_get_archetype_config(
 
 @peripheral_router.post("/external_ssd", description=peripheral_description)
 async def external_ssd_impact_from_configuration(
-    external_ssd: ExternalSSD = Body(None, examples=[end_user_terminal]),
+    external_ssd: ExternalSSD = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
     duration: Optional[float] = config.default_duration,
     archetype: str = config.default_external_ssd,
@@ -200,7 +200,7 @@ async def external_hdd_get_archetype_config(
 
 @peripheral_router.post("/external_hdd", description=peripheral_description)
 async def external_hdd_impact_from_configuration(
-    external_hdd: ExternalHDD = Body(None, examples=[end_user_terminal]),
+    external_hdd: ExternalHDD = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
     duration: Optional[float] = config.default_duration,
     archetype: str = config.default_external_hdd,
@@ -249,7 +249,7 @@ async def vr_controller_get_archetype_config(
 
 @peripheral_router.post("/vr_controller", description=peripheral_description)
 async def vr_controller_impact_from_configuration(
-    vr_controller: VrController = Body(None, examples=[end_user_terminal]),
+    vr_controller: VrController = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
     duration: Optional[float] = config.default_duration,
     archetype: str = config.default_vr_controller,

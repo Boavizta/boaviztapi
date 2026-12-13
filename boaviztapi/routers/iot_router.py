@@ -32,7 +32,7 @@ async def get_archetype_config(
 
 @iot.post("/iot_device", description="")
 async def iot_device_impact_from_configuration(
-    iot: IoT = Body(None, examples=[""]),
+    iot: IoT = Body(..., examples=[""]),
     verbose: bool = True,
     duration: Optional[float] = config.default_duration,
     archetype: str = config.default_iot_device,

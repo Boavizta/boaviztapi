@@ -60,7 +60,7 @@ async def laptop_get_archetype_config(
 
 @terminal_router.post("/laptop", description=terminal_description)
 async def laptop_impact_from_configuration(
-    laptop: Laptop = Body(None, examples=[end_user_terminal]),
+    laptop: Laptop = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
     duration: Optional[float] = config.default_duration,
     archetype: str = config.default_laptop,
@@ -105,7 +105,7 @@ async def desktop_get_archetype_config(
 
 @terminal_router.post("/desktop", description=terminal_description)
 async def desktop_impact_from_configuration(
-    desktop: Desktop = Body(None, examples=[end_user_terminal]),
+    desktop: Desktop = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
     duration: Optional[float] = config.default_duration,
     archetype: str = config.default_desktop,
@@ -152,7 +152,7 @@ async def smartphone_get_archetype_config(
 
 @terminal_router.post("/smartphone", description=terminal_description)
 async def smartphone_impact_from_configuration(
-    smartphone: Smartphone = Body(None, examples=[end_user_terminal]),
+    smartphone: Smartphone = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
     duration: Optional[float] = config.default_duration,
     archetype: str = config.default_smartphone,
@@ -197,7 +197,7 @@ async def tablet_get_archetype_config(
 
 @terminal_router.post("/tablet", description=terminal_description)
 async def tablet_impact_from_configuration(
-    tablet: Tablet = Body(None, examples=[end_user_terminal]),
+    tablet: Tablet = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
     duration: Optional[float] = config.default_duration,
     archetype: str = config.default_tablet,
@@ -244,7 +244,7 @@ async def television_get_archetype_config(
 
 @terminal_router.post("/television", description=terminal_description)
 async def television_impact_from_configuration(
-    television: Television = Body(None, examples=[end_user_terminal]),
+    television: Television = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
     duration: Optional[float] = config.default_duration,
     archetype: str = config.default_television,
@@ -289,7 +289,7 @@ async def box_get_archetype_config(
 
 @terminal_router.post("/box", description=terminal_description)
 async def box_impact_from_configuration(
-    box: Box = Body(None, examples=[end_user_terminal]),
+    box: Box = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
     duration: Optional[float] = config.default_duration,
     archetype: str = config.default_box,
@@ -336,7 +336,7 @@ async def vr_headset_get_archetype_config(
 
 @terminal_router.post("/vr_headset", description=terminal_description)
 async def vr_headset_impact_from_configuration(
-    vr_headset: VrHeadset = Body(None, examples=[end_user_terminal]),
+    vr_headset: VrHeadset = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
     duration: Optional[float] = config.default_duration,
     archetype: str = config.default_vr_headset,
