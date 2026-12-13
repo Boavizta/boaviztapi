@@ -55,7 +55,7 @@ async def laptop_get_all_archetype_name():
 async def laptop_get_archetype_config(
     archetype: str = Query(examples=[config.default_laptop]),
 ):
-    return get_archetype_config(archetype)
+    return get_archetype_config(archetype, "laptop")
 
 
 @terminal_router.post("/laptop", description=terminal_description)
@@ -72,6 +72,7 @@ async def laptop_impact_from_configuration(
         duration=duration,
         criteria=criteria,
         archetype=archetype,
+        device_type="laptop",
     )
 
 
@@ -88,6 +89,7 @@ async def laptop_impact_from_model(
         duration=duration,
         criteria=criteria,
         archetype=archetype,
+        device_type="laptop",
     )
 
 
@@ -100,7 +102,7 @@ async def desktop_get_all_archetype_name():
 async def desktop_get_archetype_config(
     archetype: str = Query(examples=[config.default_desktop]),
 ):
-    return get_archetype_config(archetype)
+    return get_archetype_config(archetype, "desktop")
 
 
 @terminal_router.post("/desktop", description=terminal_description)
@@ -117,6 +119,7 @@ async def desktop_impact_from_configuration(
         duration=duration,
         criteria=criteria,
         archetype=archetype,
+        device_type="desktop",
     )
 
 
@@ -133,6 +136,7 @@ async def desktop_impact_from_model(
         duration=duration,
         criteria=criteria,
         archetype=archetype,
+        device_type="desktop",
     )
 
 
@@ -147,7 +151,7 @@ async def smartphone_get_all_archetype_name():
 async def smartphone_get_archetype_config(
     archetype: str = Query(examples=[config.default_smartphone]),
 ):
-    return get_archetype_config(archetype)
+    return get_archetype_config(archetype, "smartphone")
 
 
 @terminal_router.post("/smartphone", description=terminal_description)
@@ -164,6 +168,7 @@ async def smartphone_impact_from_configuration(
         duration=duration,
         criteria=criteria,
         archetype=archetype,
+        device_type="smartphone",
     )
 
 
@@ -180,6 +185,7 @@ async def smartphone_impact_from_model(
         duration=duration,
         criteria=criteria,
         archetype=archetype,
+        device_type="smartphone",
     )
 
 
@@ -192,7 +198,7 @@ async def tablet_get_all_archetype_name():
 async def tablet_get_archetype_config(
     archetype: str = Query(examples=[config.default_tablet]),
 ):
-    return get_archetype_config(archetype)
+    return get_archetype_config(archetype, "tablet")
 
 
 @terminal_router.post("/tablet", description=terminal_description)
@@ -209,6 +215,7 @@ async def tablet_impact_from_configuration(
         duration=duration,
         criteria=criteria,
         archetype=archetype,
+        device_type="tablet",
     )
 
 
@@ -225,6 +232,7 @@ async def tablet_impact_from_model(
         duration=duration,
         criteria=criteria,
         archetype=archetype,
+        device_type="tablet",
     )
 
 
@@ -239,7 +247,7 @@ async def television_get_all_archetype_name():
 async def television_get_archetype_config(
     archetype: str = Query(examples=[config.default_television]),
 ):
-    return get_archetype_config(archetype)
+    return get_archetype_config(archetype, "television")
 
 
 @terminal_router.post("/television", description=terminal_description)
@@ -256,6 +264,7 @@ async def television_impact_from_configuration(
         duration=duration,
         criteria=criteria,
         archetype=archetype,
+        device_type="television",
     )
 
 
@@ -272,6 +281,7 @@ async def television_impact_from_model(
         duration=duration,
         criteria=criteria,
         archetype=archetype,
+        device_type="television",
     )
 
 
@@ -284,7 +294,7 @@ async def box_get_all_archetype_name():
 async def box_get_archetype_config(
     archetype: str = Query(examples=[config.default_box]),
 ):
-    return get_archetype_config(archetype)
+    return get_archetype_config(archetype, "box")
 
 
 @terminal_router.post("/box", description=terminal_description)
@@ -301,6 +311,7 @@ async def box_impact_from_configuration(
         duration=duration,
         criteria=criteria,
         archetype=archetype,
+        device_type="box",
     )
 
 
@@ -317,6 +328,7 @@ async def box_impact_from_model(
         duration=duration,
         criteria=criteria,
         archetype=archetype,
+        device_type="box",
     )
 
 
@@ -331,7 +343,7 @@ async def vr_headset_get_all_archetype_name():
 async def vr_headset_get_archetype_config(
     archetype: str = Query(examples=[config.default_vr_headset]),
 ):
-    return get_archetype_config(archetype)
+    return get_archetype_config(archetype, "vr_headset")
 
 
 @terminal_router.post("/vr_headset", description=terminal_description)
@@ -348,6 +360,7 @@ async def vr_headset_impact_from_configuration(
         duration=duration,
         criteria=criteria,
         archetype=archetype,
+        device_type="vr_headset",
     )
 
 
@@ -364,17 +377,19 @@ async def vr_headset_impact_from_model(
         duration=duration,
         criteria=criteria,
         archetype=archetype,
+        device_type="vr_headset",
     )
 
 
 async def user_terminal_impact(
     user_terminal_dto: UserTerminal,
     archetype: str,
+    device_type: str,
     verbose: bool,
     duration: Optional[float] = config.default_duration,
     criteria: List[Criteria] = Query(config.default_criteria),
 ) -> dict:
-    archetype_config = get_user_terminal_archetype(archetype)
+    archetype_config = get_user_terminal_archetype(archetype, device_type)
 
     if not archetype_config:
         raise HTTPException(status_code=404, detail=f"{archetype} not found")
@@ -403,13 +418,11 @@ def get_all_archetype_name(name: str):
     result = get_device_archetype_lst_with_type(
         os.path.join(data_dir, "archetypes/user_terminal.csv"), name.lower()
     )
-    if not result:
-        return None
     return result
 
 
-def get_archetype_config(archetype: str):
-    result = get_user_terminal_archetype(archetype)
+def get_archetype_config(archetype: str, device_type: str):
+    result = get_user_terminal_archetype(archetype, device_type)
     if not result:
         raise HTTPException(status_code=404, detail=f"{archetype} not found")
     return result

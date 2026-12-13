@@ -44,11 +44,13 @@ def get_server_archetype(archetype_name: str) -> Union[dict, bool]:
     return arch
 
 
-def get_user_terminal_archetype(archetype_name: str) -> Union[dict, bool]:
+def get_user_terminal_archetype(
+    archetype_name: str, device_type: str
+) -> Union[dict, bool]:
     arch = get_archetype(
         archetype_name, os.path.join(data_dir, "archetypes/user_terminal.csv")
     )
-    if not arch:
+    if not arch or arch["device_type"].get("default") != device_type:
         return False
     return arch
 

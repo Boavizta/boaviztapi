@@ -38,7 +38,9 @@ class DeviceLaptop(EndUserDevice, ABC):
     NAME = "LAPTOP"
 
     def __init__(
-        self, archetype=get_user_terminal_archetype(config.default_laptop), **kwargs
+        self,
+        archetype=get_user_terminal_archetype(config.default_laptop, "laptop"),
+        **kwargs,
     ):
         super().__init__(archetype=archetype, **kwargs)
         self.type = Boattribute(
@@ -52,7 +54,9 @@ class DeviceDesktop(EndUserDevice, ABC):
     NAME = "DESKTOP"
 
     def __init__(
-        self, archetype=get_user_terminal_archetype(config.default_desktop), **kwargs
+        self,
+        archetype=get_user_terminal_archetype(config.default_desktop, "desktop"),
+        **kwargs,
     ):
         super().__init__(archetype=archetype, **kwargs)
         self.type = Boattribute(
@@ -66,7 +70,9 @@ class DeviceTablet(EndUserDevice, ABC):
     NAME = "TABLET"
 
     def __init__(
-        self, archetype=get_user_terminal_archetype(config.default_tablet), **kwargs
+        self,
+        archetype=get_user_terminal_archetype(config.default_tablet, "tablet"),
+        **kwargs,
     ):
         super().__init__(archetype=archetype, **kwargs)
 
@@ -76,7 +82,7 @@ class DeviceSmartphone(EndUserDevice, ABC):
 
     def __init__(
         self,
-        archetype=get_user_terminal_archetype(config.default_smartphone),
+        archetype=get_user_terminal_archetype(config.default_smartphone, "smartphone"),
         **kwargs,
     ):
         super().__init__(archetype=archetype, **kwargs)
@@ -87,7 +93,7 @@ class DeviceTelevision(EndUserDevice, ABC):
 
     def __init__(
         self,
-        archetype=get_user_terminal_archetype(config.default_television),
+        archetype=get_user_terminal_archetype(config.default_television, "television"),
         **kwargs,
     ):
         super().__init__(archetype=archetype, **kwargs)
@@ -103,7 +109,7 @@ class DeviceSmartWatch(EndUserDevice, ABC):
 
     def __init__(
         self,
-        archetype=get_user_terminal_archetype(config.default_smartwatch),
+        archetype=get_user_terminal_archetype(config.default_smartwatch, "smartwatch"),
         **kwargs,
     ):
         super().__init__(archetype=archetype, **kwargs)
@@ -113,7 +119,7 @@ class DeviceBox(EndUserDevice, ABC):
     NAME = "BOX"
 
     def __init__(
-        self, archetype=get_user_terminal_archetype(config.default_box), **kwargs
+        self, archetype=get_user_terminal_archetype(config.default_box, "box"), **kwargs
     ):
         super().__init__(archetype=archetype, **kwargs)
 
@@ -123,7 +129,7 @@ class DeviceUsbStick(EndUserDevice, ABC):
 
     def __init__(
         self,
-        archetype=get_user_terminal_archetype(config.default_usb_stick),
+        archetype=get_user_terminal_archetype(config.default_usb_stick, "usb_stick"),
         **kwargs,
     ):
         super().__init__(archetype=archetype, **kwargs)
@@ -134,7 +140,9 @@ class DeviceExternalSSD(EndUserDevice, ABC):
 
     def __init__(
         self,
-        archetype=get_user_terminal_archetype(config.default_external_ssd),
+        archetype=get_user_terminal_archetype(
+            config.default_external_ssd, "external_ssd"
+        ),
         **kwargs,
     ):
         super().__init__(archetype=archetype, **kwargs)
@@ -145,7 +153,9 @@ class DeviceExternalHDD(EndUserDevice, ABC):
 
     def __init__(
         self,
-        archetype=get_user_terminal_archetype(config.default_external_hdd),
+        archetype=get_user_terminal_archetype(
+            config.default_external_hdd, "external_hdd"
+        ),
         **kwargs,
     ):
         super().__init__(archetype=archetype, **kwargs)
@@ -155,7 +165,9 @@ class DeviceMonitor(EndUserDevice, ABC):
     NAME = "MONITOR"
 
     def __init__(
-        self, archetype=get_user_terminal_archetype(config.default_monitor), **kwargs
+        self,
+        archetype=get_user_terminal_archetype(config.default_monitor, "monitor"),
+        **kwargs,
     ):
         super().__init__(archetype=archetype, **kwargs)
 
@@ -165,7 +177,7 @@ class DeviceVrHeadset(EndUserDevice, ABC):
 
     def __init__(
         self,
-        archetype=get_user_terminal_archetype(config.default_vr_headset),
+        archetype=get_user_terminal_archetype(config.default_vr_headset, "vr_headset"),
         **kwargs,
     ):
         super().__init__(archetype=archetype, **kwargs)
@@ -181,7 +193,9 @@ class DeviceVrController(EndUserDevice, ABC):
 
     def __init__(
         self,
-        archetype=get_user_terminal_archetype(config.default_vr_controller),
+        archetype=get_user_terminal_archetype(
+            config.default_vr_controller, "vr_controller"
+        ),
         **kwargs,
     ):
         super().__init__(archetype=archetype, **kwargs)

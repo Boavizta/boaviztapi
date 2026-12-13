@@ -48,7 +48,7 @@ async def monitor_get_all_archetype_name():
 async def monitor_get_archetype_config(
     archetype: str = Query(examples=[config.default_monitor]),
 ):
-    return get_archetype_config(archetype)
+    return get_archetype_config(archetype, "monitor")
 
 
 @peripheral_router.post("/monitor", description=peripheral_description)
@@ -65,6 +65,7 @@ async def monitor_impact_from_configuration(
         duration=duration,
         criteria=criteria,
         archetype=archetype,
+        device_type="monitor",
     )
 
 
@@ -81,6 +82,7 @@ async def monitor_impact_from_model(
         duration=duration,
         criteria=criteria,
         archetype=archetype,
+        device_type="monitor",
     )
 
 
@@ -97,7 +99,7 @@ async def usb_stick_get_all_archetype_name():
 async def usb_stick_get_archetype_config(
     archetype: str = Query(examples=[config.default_usb_stick]),
 ):
-    return get_archetype_config(archetype)
+    return get_archetype_config(archetype, "usb_stick")
 
 
 @peripheral_router.post("/usb_stick", description=peripheral_description)
@@ -114,6 +116,7 @@ async def usb_stick_impact_from_configuration(
         duration=duration,
         criteria=criteria,
         archetype=archetype,
+        device_type="usb_stick",
     )
 
 
@@ -130,6 +133,7 @@ async def usb_stick_impact_from_model(
         duration=duration,
         criteria=criteria,
         archetype=archetype,
+        device_type="usb_stick",
     )
 
 
@@ -146,7 +150,7 @@ async def external_ssd_get_all_archetype_name():
 async def external_ssd_get_archetype_config(
     archetype: str = Query(examples=[config.default_external_ssd]),
 ):
-    return get_archetype_config(archetype)
+    return get_archetype_config(archetype, "external_ssd")
 
 
 @peripheral_router.post("/external_ssd", description=peripheral_description)
@@ -163,6 +167,7 @@ async def external_ssd_impact_from_configuration(
         duration=duration,
         criteria=criteria,
         archetype=archetype,
+        device_type="external_ssd",
     )
 
 
@@ -179,6 +184,7 @@ async def external_ssd_impact_from_model(
         duration=duration,
         criteria=criteria,
         archetype=archetype,
+        device_type="external_ssd",
     )
 
 
@@ -195,7 +201,7 @@ async def external_hdd_get_all_archetype_name():
 async def external_hdd_get_archetype_config(
     archetype: str = Query(examples=[config.default_external_hdd]),
 ):
-    return get_archetype_config(archetype)
+    return get_archetype_config(archetype, "external_hdd")
 
 
 @peripheral_router.post("/external_hdd", description=peripheral_description)
@@ -212,6 +218,7 @@ async def external_hdd_impact_from_configuration(
         duration=duration,
         criteria=criteria,
         archetype=archetype,
+        device_type="external_hdd",
     )
 
 
@@ -228,6 +235,7 @@ async def external_hdd_impact_from_model(
         duration=duration,
         criteria=criteria,
         archetype=archetype,
+        device_type="external_hdd",
     )
 
 
@@ -244,7 +252,7 @@ async def vr_controller_get_all_archetype_name():
 async def vr_controller_get_archetype_config(
     archetype: str = Query(examples=[config.default_vr_controller]),
 ):
-    return get_archetype_config(archetype)
+    return get_archetype_config(archetype, "vr_controller")
 
 
 @peripheral_router.post("/vr_controller", description=peripheral_description)
@@ -261,6 +269,7 @@ async def vr_controller_impact_from_configuration(
         duration=duration,
         criteria=criteria,
         archetype=archetype,
+        device_type="vr_controller",
     )
 
 
@@ -277,4 +286,5 @@ async def vr_controller_impact_from_model(
         duration=duration,
         criteria=criteria,
         archetype=archetype,
+        device_type="vr_controller",
     )

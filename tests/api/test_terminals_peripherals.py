@@ -343,3 +343,61 @@ async def test_tv_archetype_perso_duration():
             },
         },
     }
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "url",
+    [
+        "/v1/terminal/laptop/archetype_config?archetype=smartphone-default",
+        "/v1/terminal/laptop?archetype=smartphone-default",
+        "/v1/peripheral/monitor?archetype=usb-stick-default",
+    ],
+)
+async def test_archetype_of_another_device_type_is_404(url):
+    transport = ASGITransport(app=app, raise_app_exceptions=False)
+    async with AsyncClient(transport=transport, base_url="http://test") as ac:
+        res = await ac.get(url)
+
+    assert res.status_code == 404
+    assert res.json() == {"detail": f"{url.split('=')[1]} not found"}
+
+
+@pytest.mark.asyncio
+async def test_post_with_archetype_of_another_device_type_is_404():
+    transport = ASGITransport(app=app, raise_app_exceptions=False)
+    async with AsyncClient(transport=transport, base_url="http://test") as ac:
+        res = await ac.post(
+            "/v1/peripheral/monitor?archetype=usb-stick-default", json={}
+        )
+
+    assert res.status_code == 404
+    assert res.json() == {"detail": "usb-stick-default not found"}
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "url",
+    [
+        "/v1/terminal/smartphone/archetype_config?archetype=smartphone-default",
+        "/v1/terminal/smartphone?archetype=smartphone-default",
+        "/v1/peripheral/usb_stick?archetype=usb-stick-default",
+    ],
+)
+async def test_archetype_of_its_own_device_type_is_200(url):
+    transport = ASGITransport(app=app, raise_app_exceptions=False)
+    async with AsyncClient(transport=transport, base_url="http://test") as ac:
+        res = await ac.get(url)
+
+    assert res.status_code == 200
+
+
+@pytest.mark.asyncio
+async def test_archetypes_list_is_empty_list_when_none():
+    # the bundled test data has no vr_headset archetype
+    transport = ASGITransport(app=app, raise_app_exceptions=False)
+    async with AsyncClient(transport=transport, base_url="http://test") as ac:
+        res = await ac.get("/v1/terminal/vr_headset/archetypes")
+
+    assert res.status_code == 200
+    assert res.json() == []
