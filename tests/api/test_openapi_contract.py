@@ -24,6 +24,13 @@ NOT_IMPACT = {"/v1/component/all", "/v1/terminal/all", "/v1/peripheral/all"}
 
 UNKNOWN_PARAMS = ("archetype", "provider", "instance_type", "cpu_name", "gpu_name")
 
+# Motherboard: pre-existing 500s, same bug as KNOWN_BROKEN in test_all_routes.py
+# (no motherboard archetype data). Drop them once fixed.
+BROKEN_404 = {("get", "/v1/component/motherboard/archetype_config")}
+# vr_headset: the test data has no archetype for it on purpose
+# (test_archetypes_list_is_empty_list_when_none), so its default lookup 404s.
+SKIP_IMPACT = {"/v1/component/motherboard", "/v1/terminal/vr_headset"}
+
 
 def operations():
     for path, ops in app.openapi()["paths"].items():
@@ -61,9 +68,13 @@ def test_impact_routes_use_impact_response():
 @pytest.mark.asyncio
 async def test_every_route_answering_404_documents_it():
     transport = ASGITransport(app=app)
-    answered_404 = []
+    answered_404, declared_404 = set(), set()
     async with AsyncClient(transport=transport, base_url="http://test") as ac:
         for method, path, op in operations():
+            if "404" in op["responses"]:
+                declared_404.add((method, path))
+                schema = op["responses"]["404"]["content"]["application/json"]["schema"]
+                assert schema == {"$ref": "#/components/schemas/ErrorDetail"}, path
             names = {p["name"] for p in op.get("parameters", [])}
             params = {n: "unknown-xyz" for n in UNKNOWN_PARAMS if n in names}
             if method == "get":
@@ -74,14 +85,9 @@ async def test_every_route_answering_404_documents_it():
                 body = {"provider": "aws", "instance_type": "unknown-xyz"}
                 res = await ac.post(path, params=params, json=body)
             if res.status_code == 404:
-                answered_404.append((method, path, op))
+                answered_404.add((method, path))
 
-    assert len(answered_404) >= 50
-    undocumented = [(m, p) for m, p, op in answered_404 if "404" not in op["responses"]]
-    assert undocumented == []
-    for _, _, op in answered_404:
-        schema = op["responses"]["404"]["content"]["application/json"]["schema"]
-        assert schema == {"$ref": "#/components/schemas/ErrorDetail"}
+    assert answered_404 == declared_404 - BROKEN_404
 
 
 @pytest.mark.asyncio
@@ -90,12 +96,13 @@ async def test_impact_responses_have_warnings_and_verbose_only_on_demand():
     checked = 0
     async with AsyncClient(transport=transport, base_url="http://test") as ac:
         for path in impact_paths():
+            if path in SKIP_IMPACT:
+                continue
             for verbose in (True, False):
                 res = await ac.get(path, params={"verbose": verbose})
-                if res.status_code != 200:
-                    continue  # e.g. motherboard has no archetype file in test data
+                assert res.status_code == 200, (path, res.text)
                 body = res.json()
                 assert isinstance(body["warnings"], list), path
                 assert ("verbose" in body) is verbose, path
                 checked += 1
-    assert checked >= 40
+    assert checked == 2 * (len(impact_paths()) - len(SKIP_IMPACT))
