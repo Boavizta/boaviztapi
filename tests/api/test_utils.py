@@ -236,3 +236,25 @@ async def test_name_to_cpu_ambiguous_name_returns_422():
     assert res.status_code == 422
     assert len(res.json()["candidates"]) == 5
     assert "and 19 more" in res.json()["detail"]
+
+
+@pytest.mark.asyncio
+async def test_uncaught_exception_returns_json_500_with_cors(monkeypatch):
+    from boaviztapi import config
+    from boaviztapi.routers import utils_router
+
+    def raising():
+        raise RuntimeError("secret internal detail")
+
+    monkeypatch.setattr(utils_router, "get_version_from_pyproject", raising)
+    origin = config.allowed_origins[0]
+    if origin == "*":
+        origin = "http://example.com"
+    transport = ASGITransport(app=app, raise_app_exceptions=False)
+    async with AsyncClient(transport=transport, base_url="http://test") as ac:
+        res = await ac.get("/v1/utils/version", headers={"Origin": origin})
+
+    assert res.status_code == 500
+    assert res.headers["content-type"] == "application/json"
+    assert res.json() == {"detail": "Internal Server Error"}
+    assert res.headers.get("access-control-allow-origin") in ("*", origin)
