@@ -95,3 +95,17 @@ async def test_cloud_post_without_provider_or_instance_type_is_422(body, missing
     res = await _post("/v1/cloud/instance", body)
     assert res.status_code == 422
     assert {e["loc"][-1] for e in res.json()["detail"]} == missing
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "url, body",
+    [
+        ("/v1/cloud/instance", {"provider": "aws", "instance_type": "a1.4xlarge"}),
+        ("/v1/server/", {}),
+        ("/v1/component/cpu", {}),
+    ],
+)
+async def test_zero_hours_life_time_is_422(url, body):
+    res = await _post(url, {**body, "usage": {"hours_life_time": 0}})
+    assert res.status_code == 422
