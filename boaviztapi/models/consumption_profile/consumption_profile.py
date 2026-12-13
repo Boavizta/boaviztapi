@@ -204,6 +204,7 @@ class CPUConsumptionProfileModel(ConsumptionProfileModel):
             ydata=y_data,
             p0=base_model_list,
             bounds=bounds,
+            max_nfev=10000,  # scipy 1.18 TRF needs more than the default 400 evaluations on some CPU profiles
         )
         return self.__model_list_to_dict(popt.tolist())
 
