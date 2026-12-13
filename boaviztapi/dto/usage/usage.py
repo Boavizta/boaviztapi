@@ -45,7 +45,7 @@ class ElecFactors(BaseDTO):
 
 
 class Usage(BaseDTO):
-    use_time_ratio: Optional[float] = Field(default=None, ge=0)
+    use_time_ratio: Optional[float] = Field(default=None, ge=0, le=1)
 
     hours_life_time: Optional[float] = Field(default=None, gt=0)
 

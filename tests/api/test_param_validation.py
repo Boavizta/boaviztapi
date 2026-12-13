@@ -109,3 +109,18 @@ async def test_cloud_post_without_provider_or_instance_type_is_422(body, missing
 async def test_zero_hours_life_time_is_422(url, body):
     res = await _post(url, {**body, "usage": {"hours_life_time": 0}})
     assert res.status_code == 422
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "url, body",
+    [
+        ("/v1/cloud/instance", {"provider": "aws", "instance_type": "a1.4xlarge"}),
+        ("/v1/server/", {}),
+        ("/v1/terminal/laptop", {}),
+    ],
+)
+@pytest.mark.parametrize("ratio, status", [(1.5, 422), (1, 200)])
+async def test_use_time_ratio_is_at_most_1(url, body, ratio, status):
+    res = await _post(url, {**body, "usage": {"use_time_ratio": ratio}})
+    assert res.status_code == status
