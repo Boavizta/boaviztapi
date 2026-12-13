@@ -67,7 +67,7 @@ async def cpu_archetype_config(
 
 @component_router.post("/cpu", description=cpu_description)
 async def cpu_impact_bottom_up_from_configuration(
-    cpu: CPU = Body(None, openapi_examples=components_examples_openapi["cpu"]),
+    cpu: CPU = Body(..., openapi_examples=components_examples_openapi["cpu"]),
     verbose: bool = True,
     duration: Optional[float] = config.default_duration,
     archetype: str = config.default_cpu,
@@ -118,7 +118,7 @@ async def gpu_archetype_config(
 
 @component_router.post("/gpu", description=gpu_description)
 async def gpu_impact_bottom_up_from_configuration(
-    gpu: GPU = Body(None, openapi_examples=components_examples_openapi["gpu"]),
+    gpu: GPU = Body(..., openapi_examples=components_examples_openapi["gpu"]),
     verbose: bool = True,
     duration: Optional[float] = config.default_duration,
     archetype: str = config.default_gpu,
@@ -171,7 +171,7 @@ async def ram_archetype_config(
 
 @component_router.post("/ram", description=ram_description)
 async def ram_impact_bottom_up_from_configuration(
-    ram: RAM = Body(None, openapi_examples=components_examples_openapi["ram"]),
+    ram: RAM = Body(..., openapi_examples=components_examples_openapi["ram"]),
     verbose: bool = True,
     duration: Optional[float] = config.default_duration,
     archetype: str = config.default_ram,
@@ -224,7 +224,7 @@ async def ssd_archetype_config(
 
 @component_router.post("/ssd", description=ssd_description)
 async def ssd_disk_impact_bottom_up_from_configuration(
-    disk: Disk = Body(None, openapi_examples=components_examples_openapi["ssd"]),
+    disk: Disk = Body(..., openapi_examples=components_examples_openapi["ssd"]),
     verbose: bool = True,
     duration: Optional[float] = config.default_duration,
     archetype: str = config.default_ssd,
@@ -280,7 +280,7 @@ async def hdd_archetype_config(
 
 @component_router.post("/hdd", description=hdd_description)
 async def hdd_disk_impact_bottom_up_from_configuration(
-    disk: Disk = Body(None, openapi_examples=components_examples_openapi["hdd"]),
+    disk: Disk = Body(..., openapi_examples=components_examples_openapi["hdd"]),
     verbose: bool = True,
     duration: Optional[float] = config.default_duration,
     archetype: str = config.default_hdd,
@@ -339,7 +339,7 @@ async def motherboard_archetype_config(
 @component_router.post("/motherboard", description=motherboard_description)
 async def motherboard_impact_bottom_up_from_configuration(
     motherboard: Motherboard = Body(
-        None, openapi_examples=components_examples_openapi["motherboard"]
+        ..., openapi_examples=components_examples_openapi["motherboard"]
     ),
     verbose: bool = True,
     duration: Optional[float] = config.default_duration,
@@ -390,7 +390,7 @@ async def power_supply_archetype_config(
 @component_router.post("/power_supply", description=power_supply_description)
 async def power_supply_impact_bottom_up_from_configuration(
     power_supply: PowerSupply = Body(
-        None, openapi_examples=components_examples_openapi["power_supply"]
+        ..., openapi_examples=components_examples_openapi["power_supply"]
     ),
     verbose: bool = True,
     duration: Optional[float] = config.default_duration,
@@ -450,7 +450,7 @@ async def case_archetype_config(
 
 @component_router.post("/case", description=case_description)
 async def case_impact_bottom_up_from_configuration(
-    case: Case = Body(None, openapi_examples=components_examples_openapi["case"]),
+    case: Case = Body(..., openapi_examples=components_examples_openapi["case"]),
     verbose: bool = True,
     duration: Optional[float] = config.default_duration,
     archetype: str = config.default_case,
