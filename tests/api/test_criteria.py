@@ -81,3 +81,19 @@ async def test_get_route_with_unknown_criterion():
     res = await call("get", "/v1/component/cpu?verbose=false&criteria=bogus", None)
 
     assert res.status_code == 422
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("method", "url", "body"), [r for r in ROUTES if "terminal" not in r[1]]
+)  # terminal verbose carries no per-component impacts
+async def test_verbose_impacts_follow_selected_criteria(method, url, body):
+    res = await call(method, with_query(url, "criteria=gwp"), body)
+
+    assert res.status_code == 200
+    verbose = res.json()["verbose"]
+    # a component's verbose has its own impacts; a device's has one per component
+    blocks = [b for b in [verbose, *verbose.values()] if "impacts" in b]
+    assert blocks
+    for block in blocks:
+        assert set(block["impacts"]) == {"gwp"}

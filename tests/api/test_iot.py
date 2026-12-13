@@ -514,3 +514,24 @@ async def test_custom_iot():
                 }
             }
         }
+
+
+def test_iot_routes_are_documented():
+    for path in ("/archetypes", "/archetype_config", ""):
+        for op in app.openapi()["paths"][f"/v1/iot/iot_device{path}"].values():
+            assert op["description"]
+
+
+@pytest.mark.asyncio
+async def test_iot_openapi_example_is_a_valid_body():
+    post = app.openapi()["paths"]["/v1/iot/iot_device"]["post"]
+    (example,) = post["requestBody"]["content"]["application/json"]["schema"][
+        "examples"
+    ]
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as ac:
+        res = await ac.post("/v1/iot/iot_device?criteria=gwp", json=example)
+
+    assert res.status_code == 200
+    gwp = res.json()["impacts"]["gwp"]
+    assert isinstance(gwp["embedded"], dict) and isinstance(gwp["use"], dict)

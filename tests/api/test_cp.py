@@ -81,3 +81,10 @@ async def test_complete_invalid_cpu_returns_default():
     await CPUConsumptionProfileTest(
         name="foobar", expected=(171.1813, 0.0354, 36.89, -10.13)
     ).run()
+
+
+def test_cpu_consumption_profile_has_no_verbose_param():
+    params = app.openapi()["paths"]["/v1/consumption_profile/cpu"]["post"].get(
+        "parameters", []
+    )
+    assert "verbose" not in [p["name"] for p in params]

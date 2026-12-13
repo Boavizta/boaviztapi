@@ -11,17 +11,24 @@ from boaviztapi.dto.device.iot import IoT, mapper_iot_device
 from boaviztapi.data.archetype import get_iot_device_archetype
 from boaviztapi.compute.impacts_computation import compute_impacts
 from boaviztapi.compute.verbose import verbose_device
+from boaviztapi.routers.openapi_doc.descriptions import (
+    all_archetype_iot_devices,
+    get_archetype_config_desc,
+    iot_device_impact_by_config_description,
+    iot_device_impact_by_model_description,
+)
+from boaviztapi.routers.openapi_doc.examples import iot_device
 
 iot = APIRouter(prefix="/v1/iot", tags=["iot"])
 
 
-@iot.get("/iot_device/archetypes", description="")
+@iot.get("/iot_device/archetypes", description=all_archetype_iot_devices)
 async def iot_device_get_all_archetype_name():
     df = pd.read_csv(os.path.join(data_dir, "archetypes/iot_device.csv"))
     return df["id"].tolist()
 
 
-@iot.get("/iot_device/archetype_config", description="")
+@iot.get("/iot_device/archetype_config", description=get_archetype_config_desc)
 async def get_archetype_config(
     archetype: str = Query(examples=[config.default_iot_device]),
 ):
@@ -31,9 +38,9 @@ async def get_archetype_config(
     return archetype_config
 
 
-@iot.post("/iot_device", description="")
+@iot.post("/iot_device", description=iot_device_impact_by_config_description)
 async def iot_device_impact_from_configuration(
-    iot: IoT = Body(..., examples=[""]),
+    iot: IoT = Body(..., examples=[iot_device]),
     verbose: bool = True,
     duration: Duration = config.default_duration,
     archetype: str = config.default_iot_device,
@@ -48,7 +55,7 @@ async def iot_device_impact_from_configuration(
     )
 
 
-@iot.get("/iot_device", description="")
+@iot.get("/iot_device", description=iot_device_impact_by_model_description)
 async def iot_device_impact_from_model(
     archetype: str = config.default_iot_device,
     verbose: bool = True,

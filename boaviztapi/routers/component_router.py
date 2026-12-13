@@ -1,7 +1,7 @@
 import os
 from typing import List
 
-from fastapi import APIRouter, Body, HTTPException, Query
+from fastapi import APIRouter, Body, HTTPException, Query, Request
 
 from boaviztapi.models.impact import Criteria
 from boaviztapi import config, data_dir
@@ -18,6 +18,7 @@ from boaviztapi.dto.component.ram import mapper_ram
 from boaviztapi.dto.component.disk import mapper_ssd, mapper_hdd
 from boaviztapi.models.component import Component
 from boaviztapi.routers.openapi_doc.descriptions import (
+    all_component_categories,
     cpu_description,
     gpu_description,
     ram_description,
@@ -38,17 +39,20 @@ from boaviztapi.compute.verbose import verbose_component
 component_router = APIRouter(prefix="/v1/component", tags=["component"])
 
 
-@component_router.get("/all", description=cpu_description)
-async def all_routes():
+@component_router.get("/all", description=all_component_categories)
+async def all_routes(request: Request):
     return {
-        "cpu": "v1/component/cpu",
-        "gpu": "v1/component/gpu",
-        "ram": "v1/component/ram",
-        "ssd": "v1/component/ssd",
-        "hdd": "v1/component/hdd",
-        "motherboard": "v1/component/motherboard",
-        "power_supply": "v1/component/power_supply",
-        "case": "v1/component/case",
+        name: request.url_for(route).path
+        for name, route in {
+            "cpu": "cpu_impact_bottom_up_from_model",
+            "gpu": "gpu_impact_bottom_up_from_model",
+            "ram": "ram_impact_bottom_up_from_model",
+            "ssd": "ssd_disk_impact_bottom_up_from_model",
+            "hdd": "hdd_disk_impact_bottom_up_from_model",
+            "motherboard": "motherboard_impact_bottom_up_from_model",
+            "power_supply": "power_supply_impact_bottom_up_from_model",
+            "case": "case_impact_bottom_up_from_model",
+        }.items()
     }
 
 
@@ -504,7 +508,9 @@ async def component_impact_bottom_up(
     if verbose:
         return {
             "impacts": impacts,
-            "verbose": verbose_component(component=component, duration=duration),
+            "verbose": verbose_component(
+                component=component, selected_criteria=criteria, duration=duration
+            ),
         }
     return {"impacts": impacts}
 

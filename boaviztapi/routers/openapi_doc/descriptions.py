@@ -25,7 +25,34 @@ server_impact_by_config_description = (
     "⏬ Allocation"
 )
 
+iot_device_impact_by_model_description = (
+    "# ✔️ IoT device impacts from archetype\n"
+    "Retrieve the impacts of a given IoT device archetype.\n"
+    "### Features\n\n"
+    "👄 Verbose\n\n"
+    "🔨 Embedded\n\n"
+    "🔌 Usage\n\n"
+    "📋 Archetype: "
+    "Uses the IoT device impacts router with a pre-registered archetype \n\n"
+    "⏬ Allocation"
+)
+
+iot_device_impact_by_config_description = (
+    "# ✔️ IoT device impacts from configuration\n"
+    "Retrieve the impacts of a given IoT device configuration, described by its "
+    "functional blocks and their hardware specification level (HSL).\n"
+    "### Features\n\n"
+    "👄 Verbose\n\n"
+    "🔃 Auto-complete\n\n"
+    "🔨 Embedded\n\n"
+    "🔌 Usage\n\n"
+    "* ⏺️  Given\n\n"
+    "📋 Archetype\n\n"
+    "⏬ Allocation"
+)
+
 all_archetype_servers = "# ✔️ Get all the available server archetype\n"
+all_archetype_iot_devices = "# ✔️ Get all the available IoT device archetypes\n"
 all_archetype_components = (
     "# ✔️ Get all the available component archetype for a given component name\n"
 )
@@ -33,6 +60,7 @@ all_archetype_user_terminals = (
     "# ✔️ Get all the available user terminal archetype for a given user terminal name\n"
 )
 all_terminal_categories = "# ✔️ Get all the available user terminal router\n"
+all_component_categories = "# ✔️ Get all the available component router\n"
 all_peripheral_categories = "# ✔️ Get all the available user peripheral router\n"
 all_user_terminal_subcategories = (
     "# ✔️ Get all the available user terminal subcategories\n"
