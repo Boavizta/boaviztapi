@@ -88,3 +88,22 @@ def test_cpu_consumption_profile_has_no_verbose_param():
         "parameters", []
     )
     assert "verbose" not in [p["name"] for p in params]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "body",
+    [
+        {},
+        {"workload": [{"load_percentage": 0, "power_watt": 10}]},
+    ],
+)
+async def test_cpu_consumption_profile_without_cpu_uses_default_cpu(body):
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as ac:
+        res = await ac.post("/v1/consumption_profile/cpu", json=body)
+        with_empty_cpu = await ac.post(
+            "/v1/consumption_profile/cpu", json={**body, "cpu": {}}
+        )
+    assert res.status_code == 200
+    assert res.json() == with_empty_cpu.json()

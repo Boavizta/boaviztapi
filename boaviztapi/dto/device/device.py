@@ -103,8 +103,8 @@ def complete_usage(usage_component, usage_device, exclude=()):
 
 
 class Cloud(Server):
-    provider: Optional[str] = None
-    instance_type: Optional[str] = None
+    provider: str
+    instance_type: str
     usage: Optional[UsageCloud] = None
 
 

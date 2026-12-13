@@ -80,3 +80,18 @@ async def test_cloud_regions_known_provider_still_200():
 async def test_negative_core_units_is_422():
     res = await _post("/v1/component/cpu", {"core_units": -3})
     assert res.status_code == 422
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "body, missing",
+    [
+        ({}, {"provider", "instance_type"}),
+        ({"provider": "aws"}, {"instance_type"}),
+        ({"instance_type": "a1.4xlarge"}, {"provider"}),
+    ],
+)
+async def test_cloud_post_without_provider_or_instance_type_is_422(body, missing):
+    res = await _post("/v1/cloud/instance", body)
+    assert res.status_code == 422
+    assert {e["loc"][-1] for e in res.json()["detail"]} == missing
