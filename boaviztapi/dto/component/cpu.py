@@ -1,5 +1,7 @@
 from typing import Optional
 
+from pydantic import Field
+
 
 from boaviztapi import config
 from boaviztapi.dto.component import ComponentDTO
@@ -9,14 +11,14 @@ from boaviztapi.data.archetype import get_component_archetype
 
 
 class CPU(ComponentDTO):
-    core_units: Optional[int] = None
-    die_size: Optional[float] = None
-    die_size_per_core: Optional[float] = None
+    core_units: Optional[int] = Field(default=None, ge=0)
+    die_size: Optional[float] = Field(default=None, ge=0)
+    die_size_per_core: Optional[float] = Field(default=None, ge=0)
     manufacturer: Optional[str] = None
     model_range: Optional[str] = None
     family: Optional[str] = None
     name: Optional[str] = None
-    tdp: Optional[int] = None
+    tdp: Optional[int] = Field(default=None, ge=0)
 
 
 def mapper_cpu(

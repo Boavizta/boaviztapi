@@ -1,10 +1,11 @@
 import os
-from typing import List, Optional
+from typing import List
 
 from fastapi import APIRouter, Query, Body, HTTPException
 
 from boaviztapi.models.impact import Criteria
 from boaviztapi import config, data_dir
+from boaviztapi.routers.params import Duration
 from boaviztapi.dto.device.user_terminal import (
     UserTerminal,
     VrHeadset,
@@ -62,7 +63,7 @@ async def laptop_get_archetype_config(
 async def laptop_impact_from_configuration(
     laptop: Laptop = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     archetype: str = config.default_laptop,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
@@ -79,7 +80,7 @@ async def laptop_impact_from_configuration(
 async def laptop_impact_from_model(
     archetype: str = config.default_laptop,
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
     return await user_terminal_impact(
@@ -107,7 +108,7 @@ async def desktop_get_archetype_config(
 async def desktop_impact_from_configuration(
     desktop: Desktop = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     archetype: str = config.default_desktop,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
@@ -124,7 +125,7 @@ async def desktop_impact_from_configuration(
 async def desktop_impact_from_model(
     archetype: str = config.default_desktop,
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
     return await user_terminal_impact(
@@ -154,7 +155,7 @@ async def smartphone_get_archetype_config(
 async def smartphone_impact_from_configuration(
     smartphone: Smartphone = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     archetype: str = config.default_smartphone,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
@@ -171,7 +172,7 @@ async def smartphone_impact_from_configuration(
 async def smartphone_impact_from_model(
     archetype: str = config.default_smartphone,
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
     return await user_terminal_impact(
@@ -199,7 +200,7 @@ async def tablet_get_archetype_config(
 async def tablet_impact_from_configuration(
     tablet: Tablet = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     archetype: str = config.default_tablet,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
@@ -216,7 +217,7 @@ async def tablet_impact_from_configuration(
 async def tablet_impact_from_model(
     archetype: str = config.default_tablet,
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
     return await user_terminal_impact(
@@ -246,7 +247,7 @@ async def television_get_archetype_config(
 async def television_impact_from_configuration(
     television: Television = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     archetype: str = config.default_television,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
@@ -263,7 +264,7 @@ async def television_impact_from_configuration(
 async def television_impact_from_model(
     archetype: str = config.default_television,
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
     return await user_terminal_impact(
@@ -291,7 +292,7 @@ async def box_get_archetype_config(
 async def box_impact_from_configuration(
     box: Box = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     archetype: str = config.default_box,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
@@ -308,7 +309,7 @@ async def box_impact_from_configuration(
 async def box_impact_from_model(
     archetype: str = config.default_box,
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
     return await user_terminal_impact(
@@ -338,7 +339,7 @@ async def vr_headset_get_archetype_config(
 async def vr_headset_impact_from_configuration(
     vr_headset: VrHeadset = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     archetype: str = config.default_vr_headset,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
@@ -355,7 +356,7 @@ async def vr_headset_impact_from_configuration(
 async def vr_headset_impact_from_model(
     archetype: str = config.default_vr_headset,
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
     return await user_terminal_impact(
@@ -371,7 +372,7 @@ async def user_terminal_impact(
     user_terminal_dto: UserTerminal,
     archetype: str,
     verbose: bool,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     criteria: List[Criteria] = Query(config.default_criteria),
 ) -> dict:
     archetype_config = get_user_terminal_archetype(archetype)

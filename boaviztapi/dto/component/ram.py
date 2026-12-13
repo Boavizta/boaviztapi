@@ -2,6 +2,7 @@ import os
 from typing import Optional
 
 import pandas as pd
+from pydantic import Field
 
 from boaviztapi import config
 from boaviztapi.dto.component import ComponentDTO
@@ -18,9 +19,9 @@ _ram_df = pd.read_csv(
 
 
 class RAM(ComponentDTO):
-    capacity: Optional[int] = None
-    density: Optional[float] = None
-    process: Optional[float] = None
+    capacity: Optional[int] = Field(default=None, ge=0)
+    density: Optional[float] = Field(default=None, ge=0)
+    process: Optional[float] = Field(default=None, ge=0)
     manufacturer: Optional[str] = None
     model: Optional[str] = None
 

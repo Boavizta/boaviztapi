@@ -13,20 +13,20 @@ from boaviztapi.data.archetype import get_component_archetype
 class GPU(ComponentDTO):
     name: Optional[str] = None
     manufacturer: Optional[str] = None
-    weight: Optional[float] = None
-    heatsink_weight: Optional[float] = None
-    pwb_surface: Optional[float] = None
-    pwb_weight: Optional[float] = None
-    casing_weight: Optional[float] = None
-    gpu_surface: Optional[float] = None
-    vram: Optional[int] = None
-    vram_dies: Optional[int] = None
-    vram_surface: Optional[float] = None
+    weight: Optional[float] = Field(default=None, ge=0)
+    heatsink_weight: Optional[float] = Field(default=None, ge=0)
+    pwb_surface: Optional[float] = Field(default=None, ge=0)
+    pwb_weight: Optional[float] = Field(default=None, ge=0)
+    casing_weight: Optional[float] = Field(default=None, ge=0)
+    gpu_surface: Optional[float] = Field(default=None, ge=0)
+    vram: Optional[int] = Field(default=None, ge=0)
+    vram_dies: Optional[int] = Field(default=None, ge=0)
+    vram_surface: Optional[float] = Field(default=None, ge=0)
     tdp: Optional[float] = Field(default=None, ge=0)
     gpus_per_card: Optional[int] = Field(default=None, gt=0)
-    transport_boat: Optional[float] = None
-    transport_truck: Optional[float] = None
-    transport_plane: Optional[float] = None
+    transport_boat: Optional[float] = Field(default=None, ge=0)
+    transport_truck: Optional[float] = Field(default=None, ge=0)
+    transport_plane: Optional[float] = Field(default=None, ge=0)
 
 
 def mapper_gpu(

@@ -1,10 +1,11 @@
 import os
-from typing import List, Optional
+from typing import List
 
 from fastapi import APIRouter, Body, HTTPException, Query
 
 from boaviztapi.models.impact import Criteria
 from boaviztapi import config, data_dir
+from boaviztapi.routers.params import Duration
 from boaviztapi.dto.component import CPU, GPU, RAM, Disk, PowerSupply, Motherboard, Case
 from boaviztapi.dto.component.cpu import mapper_cpu
 from boaviztapi.dto.component.gpu import mapper_gpu
@@ -69,7 +70,7 @@ async def cpu_archetype_config(
 async def cpu_impact_bottom_up_from_configuration(
     cpu: CPU = Body(..., openapi_examples=components_examples_openapi["cpu"]),
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     archetype: str = config.default_cpu,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
@@ -88,7 +89,7 @@ async def cpu_impact_bottom_up_from_configuration(
 @component_router.get("/cpu", description=cpu_description)
 async def cpu_impact_bottom_up_from_model(
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     archetype: str = config.default_cpu,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
@@ -120,7 +121,7 @@ async def gpu_archetype_config(
 async def gpu_impact_bottom_up_from_configuration(
     gpu: GPU = Body(..., openapi_examples=components_examples_openapi["gpu"]),
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     archetype: str = config.default_gpu,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
@@ -139,7 +140,7 @@ async def gpu_impact_bottom_up_from_configuration(
 @component_router.get("/gpu", description=gpu_description)
 async def gpu_impact_bottom_up_from_model(
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     archetype: str = config.default_gpu,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
@@ -173,7 +174,7 @@ async def ram_archetype_config(
 async def ram_impact_bottom_up_from_configuration(
     ram: RAM = Body(..., openapi_examples=components_examples_openapi["ram"]),
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     archetype: str = config.default_ram,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
@@ -192,7 +193,7 @@ async def ram_impact_bottom_up_from_configuration(
 @component_router.get("/ram", description=ram_description)
 async def ram_impact_bottom_up_from_model(
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     archetype: str = config.default_ram,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
@@ -226,7 +227,7 @@ async def ssd_archetype_config(
 async def ssd_disk_impact_bottom_up_from_configuration(
     disk: Disk = Body(..., openapi_examples=components_examples_openapi["ssd"]),
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     archetype: str = config.default_ssd,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
@@ -246,7 +247,7 @@ async def ssd_disk_impact_bottom_up_from_configuration(
 @component_router.get("/ssd", description=ssd_description)
 async def ssd_disk_impact_bottom_up_from_model(
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     archetype: str = config.default_ssd,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
@@ -282,7 +283,7 @@ async def hdd_archetype_config(
 async def hdd_disk_impact_bottom_up_from_configuration(
     disk: Disk = Body(..., openapi_examples=components_examples_openapi["hdd"]),
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     archetype: str = config.default_hdd,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
@@ -302,7 +303,7 @@ async def hdd_disk_impact_bottom_up_from_configuration(
 @component_router.get("/hdd", description=hdd_description)
 async def hdd_disk_impact_bottom_up_from_model(
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     archetype: str = config.default_hdd,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
@@ -342,7 +343,7 @@ async def motherboard_impact_bottom_up_from_configuration(
         ..., openapi_examples=components_examples_openapi["motherboard"]
     ),
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
     completed_motherboard = mapper_motherboard(motherboard)
@@ -358,7 +359,7 @@ async def motherboard_impact_bottom_up_from_configuration(
 @component_router.get("/motherboard", description=motherboard_description)
 async def motherboard_impact_bottom_up_from_model(
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
     completed_motherboard = mapper_motherboard(Motherboard())
@@ -393,7 +394,7 @@ async def power_supply_impact_bottom_up_from_configuration(
         ..., openapi_examples=components_examples_openapi["power_supply"]
     ),
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     archetype: str = config.default_power_supply,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
@@ -415,7 +416,7 @@ async def power_supply_impact_bottom_up_from_configuration(
 @component_router.get("/power_supply", description=power_supply_description)
 async def power_supply_impact_bottom_up_from_model(
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     archetype: str = config.default_power_supply,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
@@ -452,7 +453,7 @@ async def case_archetype_config(
 async def case_impact_bottom_up_from_configuration(
     case: Case = Body(..., openapi_examples=components_examples_openapi["case"]),
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     archetype: str = config.default_case,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
@@ -471,7 +472,7 @@ async def case_impact_bottom_up_from_configuration(
 @component_router.get("/case", description=case_description)
 async def case_impact_bottom_up_from_model(
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     archetype: str = config.default_case,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
@@ -490,7 +491,7 @@ async def case_impact_bottom_up_from_model(
 async def component_impact_bottom_up(
     component: Component,
     verbose: bool,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     criteria=config.default_criteria,
 ) -> dict:
     if duration is None:

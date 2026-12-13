@@ -1,12 +1,10 @@
-import os
 from typing import List, Optional
-
-import pandas as pd
 
 from fastapi import APIRouter, Query, Body, HTTPException
 
 from boaviztapi.models.impact import Criteria
-from boaviztapi import config, data_dir
+from boaviztapi import config
+from boaviztapi.routers.params import Duration
 from boaviztapi.dto.device import Cloud
 from boaviztapi.dto.device.device import mapper_cloud_instance
 from boaviztapi.models.services.cloud_instance import ServiceCloudInstance
@@ -19,7 +17,9 @@ from boaviztapi.routers.openapi_doc.descriptions import (
 from boaviztapi.routers.openapi_doc.examples import cloud_example
 from boaviztapi.data.archetype import (
     fuzzy_get_cloud_instance_archetype,
+    get_cloud_provider_csv,
     get_device_archetype_lst,
+    list_cloud_providers,
 )
 from boaviztapi.compute.impacts_computation import compute_impacts
 from boaviztapi.compute.verbose import verbose_cloud
@@ -65,7 +65,7 @@ async def get_archetype_config(
 async def instance_cloud_impact_from_configuration(
     cloud_instance: Cloud = Body(..., examples=[cloud_example]),
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
     instance_archetype, warning = resolve_instance_archetype(
@@ -91,7 +91,7 @@ async def instance_cloud_impact_from_model(
         config.default_cloud_instance, examples=[config.default_cloud_instance]
     ),
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
     cloud_instance = Cloud()
@@ -109,27 +109,25 @@ async def instance_cloud_impact_from_model(
 
 
 @cloud_router.get("/instance/all_instances", description=all_default_cloud_instances)
-async def server_get_all_archetype_name(provider: str = Query(None, examples=["aws"])):
-    if not os.path.exists(data_dir + "/archetypes/cloud/" + provider + ".csv"):
+async def server_get_all_archetype_name(provider: str = Query(examples=["aws"])):
+    csv_path = get_cloud_provider_csv(provider)
+    if not csv_path:
         raise HTTPException(
             status_code=404,
             detail=f"No available data for this cloud provider ({provider})",
         )
-    return get_device_archetype_lst(
-        os.path.join(data_dir, "archetypes/cloud/" + provider + ".csv")
-    )
+    return get_device_archetype_lst(csv_path)
 
 
 @cloud_router.get("/instance/all_providers", description=all_default_cloud_providers)
 async def server_get_all_provider_name():
-    df = pd.read_csv(os.path.join(data_dir, "archetypes/cloud/providers.csv"))
-    return df["provider.name"].tolist()
+    return list_cloud_providers()
 
 
 async def cloud_instance_impact(
     cloud_instance: ServiceCloudInstance,
     verbose: bool,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     criteria: List[Criteria] = Query(config.default_criteria),
     warning: Optional[str] = None,
 ) -> dict:

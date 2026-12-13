@@ -1,8 +1,9 @@
-from typing import List, Optional
+from typing import List
 from fastapi import APIRouter, Query, Body
 
 from boaviztapi.models.impact import Criteria
 from boaviztapi import config
+from boaviztapi.routers.params import Duration
 from boaviztapi.dto.device.user_terminal import (
     Monitor,
     UsbStick,
@@ -55,7 +56,7 @@ async def monitor_get_archetype_config(
 async def monitor_impact_from_configuration(
     monitor: Monitor = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     archetype: str = config.default_monitor,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
@@ -72,7 +73,7 @@ async def monitor_impact_from_configuration(
 async def monitor_impact_from_model(
     archetype: str = config.default_monitor,
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
     return await user_terminal_impact(
@@ -104,7 +105,7 @@ async def usb_stick_get_archetype_config(
 async def usb_stick_impact_from_configuration(
     usb_stick: UsbStick = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     archetype: str = config.default_usb_stick,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
@@ -121,7 +122,7 @@ async def usb_stick_impact_from_configuration(
 async def usb_stick_impact_from_model(
     archetype: str = config.default_usb_stick,
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
     return await user_terminal_impact(
@@ -153,7 +154,7 @@ async def external_ssd_get_archetype_config(
 async def external_ssd_impact_from_configuration(
     external_ssd: ExternalSSD = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     archetype: str = config.default_external_ssd,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
@@ -170,7 +171,7 @@ async def external_ssd_impact_from_configuration(
 async def external_ssd_impact_from_model(
     archetype: str = config.default_external_ssd,
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
     return await user_terminal_impact(
@@ -202,7 +203,7 @@ async def external_hdd_get_archetype_config(
 async def external_hdd_impact_from_configuration(
     external_hdd: ExternalHDD = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     archetype: str = config.default_external_hdd,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
@@ -219,7 +220,7 @@ async def external_hdd_impact_from_configuration(
 async def external_hdd_impact_from_model(
     archetype: str = config.default_external_hdd,
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
     return await user_terminal_impact(
@@ -251,7 +252,7 @@ async def vr_controller_get_archetype_config(
 async def vr_controller_impact_from_configuration(
     vr_controller: VrController = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     archetype: str = config.default_vr_controller,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
@@ -268,7 +269,7 @@ async def vr_controller_impact_from_configuration(
 async def vr_controller_impact_from_model(
     archetype: str = config.default_vr_controller,
     verbose: bool = True,
-    duration: Optional[float] = config.default_duration,
+    duration: Duration = config.default_duration,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
     return await user_terminal_impact(

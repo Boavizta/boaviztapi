@@ -53,11 +53,28 @@ def get_user_terminal_archetype(archetype_name: str) -> Union[dict, bool]:
     return arch
 
 
+def list_cloud_providers() -> list[str]:
+    df = pd.read_csv(os.path.join(data_dir, "archetypes/cloud/providers.csv"))
+    return df["provider.name"].tolist()
+
+
+def get_cloud_provider_csv(provider: str) -> Union[str, None]:
+    """Instance CSV of a provider listed in providers.csv, else None.
+
+    Only listed names reach the filesystem, so a provider such as "../server"
+    cannot point at another file.
+    """
+    if provider not in list_cloud_providers():
+        return None
+    csv_path = os.path.join(data_dir, "archetypes/cloud", provider + ".csv")
+    return csv_path if os.path.exists(csv_path) else None
+
+
 def get_cloud_instance_archetype(
     archetype_name: str, provider: str
 ) -> Union[dict, bool]:
-    csv_path = os.path.join(data_dir, "archetypes/cloud/" + provider + ".csv")
-    if not os.path.exists(csv_path):
+    csv_path = get_cloud_provider_csv(provider)
+    if not csv_path:
         return False
     arch = get_archetype(archetype_name, csv_path)
     if not arch:
@@ -75,8 +92,8 @@ def fuzzy_get_cloud_instance_archetype(
     Returns (archetype_dict, matched_name) on success, (False, None) on miss.
     The caller can compare matched_name to the original request to detect substitution.
     """
-    csv_path = os.path.join(data_dir, "archetypes/cloud/" + provider + ".csv")
-    if not os.path.exists(csv_path):
+    csv_path = get_cloud_provider_csv(provider)
+    if not csv_path:
         return False, None
 
     arch = get_archetype(archetype_name, csv_path)

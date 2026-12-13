@@ -6,12 +6,12 @@ from boaviztapi.dto.component import CPU
 from boaviztapi.models.component import ComponentCPU
 from boaviztapi.models.consumption_profile import CPUConsumptionProfileModel
 from boaviztapi.models.component.cpu import attributes_from_cpu_name
-from pydantic import ConfigDict
+from pydantic import ConfigDict, Field
 
 
 class WorkloadPower(BaseDTO):
-    load_percentage: float = None
-    power_watt: float = None
+    load_percentage: float = Field(default=None, ge=0)
+    power_watt: float = Field(default=None, ge=0)
 
 
 class ConsumptionProfile(BaseDTO):
