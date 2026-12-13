@@ -64,7 +64,8 @@ async def test_complete_config_server():
                 "unit": "MJ",
                 "use": {"max": 55250000.0, "min": 56.54, "value": 700000.0},
             },
-        }
+        },
+        "warnings": [],
     }
 
 
@@ -118,7 +119,8 @@ async def test_empty_config_server():
                     ],
                 },
             },
-        }
+        },
+        "warnings": [],
     }
 
 
@@ -186,7 +188,8 @@ async def test_dell_r740_server():
                     ],
                 },
             },
-        }
+        },
+        "warnings": [],
     }
 
 
@@ -249,7 +252,8 @@ async def test_partial_server_1():
                     ],
                 },
             },
-        }
+        },
+        "warnings": [],
     }
 
 
@@ -319,7 +323,8 @@ async def test_partial_server_2():
                     ],
                 },
             },
-        }
+        },
+        "warnings": [],
     }
 
 
@@ -382,7 +387,8 @@ async def test_partial_server_3():
                     ],
                 },
             },
-        }
+        },
+        "warnings": [],
     }
 
 
@@ -436,7 +442,8 @@ async def test_custom_usage_1():
                 "unit": "MJ",
                 "use": {"max": 99.17, "min": 99.17, "value": 99.17},
             },
-        }
+        },
+        "warnings": [],
     }
 
 
@@ -458,7 +465,8 @@ async def test_empty_config_server_generic_criteria():
                 "unit": "MJ",
                 "use": {"max": 7805000.0, "min": 18.31, "value": 200000.0},
             }
-        }
+        },
+        "warnings": [],
     }
 
 
@@ -483,7 +491,8 @@ async def test_apple_m1_server():
                     "unit": "kgCO2eq",
                     "use": {"max": 13320.0, "min": 37.02, "value": 3000.0},
                 }
-            }
+            },
+            "warnings": [],
         }
 
 
@@ -508,7 +517,8 @@ async def test_dellR740_server():
                     "unit": "kgCO2eq",
                     "use": {"max": 18630.0, "min": 90.53, "value": 6000.0},
                 }
-            }
+            },
+            "warnings": [],
         }
 
 

@@ -5,6 +5,7 @@ import pandas as pd
 from fastapi import APIRouter, Body, Query, HTTPException
 
 from boaviztapi.models.impact import Criteria
+from boaviztapi.routers.openapi_doc.responses import IMPACT_RESPONSE, NOT_FOUND
 from boaviztapi import config, data_dir
 from boaviztapi.routers.params import Duration
 from boaviztapi.dto.device.iot import IoT, mapper_iot_device
@@ -22,13 +23,21 @@ from boaviztapi.routers.openapi_doc.examples import iot_device
 iot = APIRouter(prefix="/v1/iot", tags=["iot"])
 
 
-@iot.get("/iot_device/archetypes", description=all_archetype_iot_devices)
+@iot.get(
+    "/iot_device/archetypes",
+    description=all_archetype_iot_devices,
+    response_model=list[str],
+)
 async def iot_device_get_all_archetype_name():
     df = pd.read_csv(os.path.join(data_dir, "archetypes/iot_device.csv"))
     return df["id"].tolist()
 
 
-@iot.get("/iot_device/archetype_config", description=get_archetype_config_desc)
+@iot.get(
+    "/iot_device/archetype_config",
+    description=get_archetype_config_desc,
+    responses=NOT_FOUND,
+)
 async def get_archetype_config(
     archetype: str = Query(examples=[config.default_iot_device]),
 ):
@@ -38,7 +47,12 @@ async def get_archetype_config(
     return archetype_config
 
 
-@iot.post("/iot_device", description=iot_device_impact_by_config_description)
+@iot.post(
+    "/iot_device",
+    description=iot_device_impact_by_config_description,
+    responses=NOT_FOUND,
+    **IMPACT_RESPONSE,
+)
 async def iot_device_impact_from_configuration(
     iot: IoT = Body(..., examples=[iot_device]),
     verbose: bool = True,
@@ -55,7 +69,12 @@ async def iot_device_impact_from_configuration(
     )
 
 
-@iot.get("/iot_device", description=iot_device_impact_by_model_description)
+@iot.get(
+    "/iot_device",
+    description=iot_device_impact_by_model_description,
+    responses=NOT_FOUND,
+    **IMPACT_RESPONSE,
+)
 async def iot_device_impact_from_model(
     archetype: str = config.default_iot_device,
     verbose: bool = True,
@@ -98,6 +117,7 @@ async def device_iot_impact(
             "verbose": verbose_device(
                 device, selected_criteria=criteria, duration=duration
             ),
+            "warnings": [],
         }
 
-    return {"impacts": impacts}
+    return {"impacts": impacts, "warnings": []}

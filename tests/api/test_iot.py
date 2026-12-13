@@ -33,7 +33,8 @@ async def test_empty_iot_device():
                     "unit": "MJ",
                     "use": "not implemented",
                 },
-            }
+            },
+            "warnings": [],
         }
 
 
@@ -64,7 +65,8 @@ async def test_drone_mini():
                     "unit": "kgCO2eq",
                     "use": "not implemented",
                 }
-            }
+            },
+            "warnings": [],
         }
 
 
@@ -421,6 +423,7 @@ async def test_drone_mini_verbose():
                 },
                 "units": {"max": 1, "min": 1, "status": "ARCHETYPE", "value": 1},
             },
+            "warnings": [],
         }
 
 
@@ -475,7 +478,8 @@ async def test_drone_mini_costume_usage():
                     "unit": "MJ",
                     "use": {"max": 1.129, "min": 1.129, "value": 1.129},
                 },
-            }
+            },
+            "warnings": [],
         }
 
 
@@ -512,7 +516,8 @@ async def test_custom_iot():
                     "unit": "No dimension",
                     "use": "not implemented",
                 }
-            }
+            },
+            "warnings": [],
         }
 
 

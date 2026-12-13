@@ -4,6 +4,7 @@ from typing import List
 from fastapi import APIRouter, Body, HTTPException, Query
 
 from boaviztapi.models.impact import Criteria
+from boaviztapi.routers.openapi_doc.responses import IMPACT_RESPONSE, NOT_FOUND
 from boaviztapi import config, data_dir
 from boaviztapi.routers.params import Duration
 from boaviztapi.dto.device import Server
@@ -26,12 +27,16 @@ from boaviztapi.compute.impacts_computation import compute_impacts
 server_router = APIRouter(prefix="/v1/server", tags=["server"])
 
 
-@server_router.get("/archetypes", description=all_archetype_servers)
+@server_router.get(
+    "/archetypes", description=all_archetype_servers, response_model=list[str]
+)
 async def server_get_all_archetype_name():
     return get_device_archetype_lst(os.path.join(data_dir, "archetypes/server.csv"))
 
 
-@server_router.get("/archetype_config", description=get_archetype_config_desc)
+@server_router.get(
+    "/archetype_config", description=get_archetype_config_desc, responses=NOT_FOUND
+)
 async def get_archetype_config(
     archetype: str = Query(examples=[config.default_server]),
 ):
@@ -41,7 +46,12 @@ async def get_archetype_config(
     return result
 
 
-@server_router.get("/", description=server_impact_by_model_description)
+@server_router.get(
+    "/",
+    description=server_impact_by_model_description,
+    responses=NOT_FOUND,
+    **IMPACT_RESPONSE,
+)
 async def server_impact_from_model(
     archetype: str = config.default_server,
     verbose: bool = True,
@@ -60,7 +70,12 @@ async def server_impact_from_model(
     )
 
 
-@server_router.post("/", description=server_impact_by_config_description)
+@server_router.post(
+    "/",
+    description=server_impact_by_config_description,
+    responses=NOT_FOUND,
+    **IMPACT_RESPONSE,
+)
 async def server_impact_from_configuration(
     server: Server = Body(..., openapi_examples=server_configuration_examples_openapi),
     verbose: bool = True,
@@ -99,5 +114,6 @@ async def server_impact(
             "verbose": verbose_device(
                 device, selected_criteria=criteria, duration=duration
             ),
+            "warnings": [],
         }
-    return {"impacts": impacts}
+    return {"impacts": impacts, "warnings": []}

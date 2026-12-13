@@ -50,7 +50,8 @@ async def test_complete_cpu():
                 "unit": "MJ",
                 "use": {"max": 3199000.0, "min": 12.16, "value": 60000.0},
             },
-        }
+        },
+        "warnings": [],
     }
 
 
@@ -212,6 +213,7 @@ async def test_complete_cpu_verbose():
                 "value": 1.0,
             },
         },
+        "warnings": [],
     }
 
 
@@ -259,7 +261,8 @@ async def test_complete_cpu_with_low_precision():
                 "unit": "MJ",
                 "use": {"max": 3199000.0, "min": 12.16, "value": 60000.0},
             },
-        }
+        },
+        "warnings": [],
     }
 
 
@@ -304,7 +307,8 @@ async def test_empty_cpu():
                 "unit": "MJ",
                 "use": {"max": 3199000.0, "min": 12.16, "value": 60000.0},
             },
-        }
+        },
+        "warnings": [],
     }
 
 
@@ -352,7 +356,8 @@ async def test_multiple_cpu():
                 "unit": "MJ",
                 "use": {"max": 9597000.0, "min": 36.47, "value": 200000.0},
             },
-        }
+        },
+        "warnings": [],
     }
 
 
@@ -514,6 +519,7 @@ async def test_incomplete_cpu_verbose():
                 "value": 1.0,
             },
         },
+        "warnings": [],
     }
 
 
@@ -675,6 +681,7 @@ async def test_incomplete_cpu_verbose_2():
                 "value": 1.0,
             },
         },
+        "warnings": [],
     }
 
 
@@ -724,7 +731,8 @@ async def test_empty_gpu():
                     ],
                 },
             },
-        }
+        },
+        "warnings": [],
     }
 
 
@@ -921,6 +929,7 @@ async def test_complete_gpu_verbose():
             },
             "weight": {"status": "INPUT", "unit": "kg", "value": 2.2},
         },
+        "warnings": [],
     }
 
 
@@ -1032,7 +1041,8 @@ async def test_complete_ram():
                 "unit": "MJ",
                 "use": {"max": 702700.0, "min": 13.66, "value": 20000.0},
             },
-        }
+        },
+        "warnings": [],
     }
 
 
@@ -1077,7 +1087,8 @@ async def test_empty_ram():
                 "unit": "MJ",
                 "use": {"max": 58560.0, "min": 1.138, "value": 1000.0},
             },
-        }
+        },
+        "warnings": [],
     }
 
 
@@ -1124,7 +1135,8 @@ async def test_wrong_manuf_ram():
                 "unit": "MJ",
                 "use": {"max": 58560.0, "min": 1.138, "value": 1000.0},
             },
-        }
+        },
+        "warnings": [],
     }
 
 
@@ -1192,7 +1204,8 @@ async def test_wrong_manuf_ssd():
                 "unit": "MJ",
                 "use": "not implemented",
             },
-        }
+        },
+        "warnings": [],
     }
 
 
@@ -1239,7 +1252,8 @@ async def test_complete_ssd():
                 "unit": "MJ",
                 "use": "not implemented",
             },
-        }
+        },
+        "warnings": [],
     }
 
 
@@ -1299,7 +1313,8 @@ async def test_empty_ssd():
                 "unit": "MJ",
                 "use": "not implemented",
             },
-        }
+        },
+        "warnings": [],
     }
 
 
@@ -1346,7 +1361,8 @@ async def test_empty_blade():
                 "unit": "MJ",
                 "use": "not implemented",
             },
-        }
+        },
+        "warnings": [],
     }
 
 

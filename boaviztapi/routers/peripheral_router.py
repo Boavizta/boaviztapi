@@ -2,6 +2,7 @@ from typing import List
 from fastapi import APIRouter, Query, Body, Request
 
 from boaviztapi.models.impact import Criteria
+from boaviztapi.routers.openapi_doc.responses import IMPACT_RESPONSE, NOT_FOUND
 from boaviztapi import config
 from boaviztapi.routers.params import Duration
 from boaviztapi.dto.device.user_terminal import (
@@ -27,7 +28,9 @@ from boaviztapi.routers.terminal_router import (
 peripheral_router = APIRouter(prefix="/v1/peripheral", tags=["peripheral"])
 
 
-@peripheral_router.get("/all", description=all_peripheral_categories)
+@peripheral_router.get(
+    "/all", description=all_peripheral_categories, response_model=dict[str, str]
+)
 async def peripheral_get_all_categories(request: Request):
     return {
         name: request.url_for(f"{name}_impact_from_model").path
@@ -41,13 +44,19 @@ async def peripheral_get_all_categories(request: Request):
     }
 
 
-@peripheral_router.get("/monitor/archetypes", description=all_archetype_user_terminals)
+@peripheral_router.get(
+    "/monitor/archetypes",
+    description=all_archetype_user_terminals,
+    response_model=list[str],
+)
 async def monitor_get_all_archetype_name():
     return get_all_archetype_name("monitor")
 
 
 @peripheral_router.get(
-    "/monitor/archetype_config", description=get_archetype_config_desc
+    "/monitor/archetype_config",
+    description=get_archetype_config_desc,
+    responses=NOT_FOUND,
 )
 async def monitor_get_archetype_config(
     archetype: str = Query(examples=[config.default_monitor]),
@@ -55,7 +64,12 @@ async def monitor_get_archetype_config(
     return get_archetype_config(archetype, "monitor")
 
 
-@peripheral_router.post("/monitor", description=peripheral_description)
+@peripheral_router.post(
+    "/monitor",
+    description=peripheral_description,
+    responses=NOT_FOUND,
+    **IMPACT_RESPONSE,
+)
 async def monitor_impact_from_configuration(
     monitor: Monitor = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
@@ -73,7 +87,12 @@ async def monitor_impact_from_configuration(
     )
 
 
-@peripheral_router.get("/monitor", description=peripheral_description)
+@peripheral_router.get(
+    "/monitor",
+    description=peripheral_description,
+    responses=NOT_FOUND,
+    **IMPACT_RESPONSE,
+)
 async def monitor_impact_from_model(
     archetype: str = config.default_monitor,
     verbose: bool = True,
@@ -91,14 +110,18 @@ async def monitor_impact_from_model(
 
 
 @peripheral_router.get(
-    "/usb_stick/archetypes", description=all_archetype_user_terminals
+    "/usb_stick/archetypes",
+    description=all_archetype_user_terminals,
+    response_model=list[str],
 )
 async def usb_stick_get_all_archetype_name():
     return get_all_archetype_name("usb_stick")
 
 
 @peripheral_router.get(
-    "/usb_stick/archetype_config", description=get_archetype_config_desc
+    "/usb_stick/archetype_config",
+    description=get_archetype_config_desc,
+    responses=NOT_FOUND,
 )
 async def usb_stick_get_archetype_config(
     archetype: str = Query(examples=[config.default_usb_stick]),
@@ -106,7 +129,12 @@ async def usb_stick_get_archetype_config(
     return get_archetype_config(archetype, "usb_stick")
 
 
-@peripheral_router.post("/usb_stick", description=peripheral_description)
+@peripheral_router.post(
+    "/usb_stick",
+    description=peripheral_description,
+    responses=NOT_FOUND,
+    **IMPACT_RESPONSE,
+)
 async def usb_stick_impact_from_configuration(
     usb_stick: UsbStick = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
@@ -124,7 +152,12 @@ async def usb_stick_impact_from_configuration(
     )
 
 
-@peripheral_router.get("/usb_stick", description=peripheral_description)
+@peripheral_router.get(
+    "/usb_stick",
+    description=peripheral_description,
+    responses=NOT_FOUND,
+    **IMPACT_RESPONSE,
+)
 async def usb_stick_impact_from_model(
     archetype: str = config.default_usb_stick,
     verbose: bool = True,
@@ -142,14 +175,18 @@ async def usb_stick_impact_from_model(
 
 
 @peripheral_router.get(
-    "/external_ssd/archetypes", description=all_archetype_user_terminals
+    "/external_ssd/archetypes",
+    description=all_archetype_user_terminals,
+    response_model=list[str],
 )
 async def external_ssd_get_all_archetype_name():
     return get_all_archetype_name("external_ssd")
 
 
 @peripheral_router.get(
-    "/external_ssd/archetype_config", description=get_archetype_config_desc
+    "/external_ssd/archetype_config",
+    description=get_archetype_config_desc,
+    responses=NOT_FOUND,
 )
 async def external_ssd_get_archetype_config(
     archetype: str = Query(examples=[config.default_external_ssd]),
@@ -157,7 +194,12 @@ async def external_ssd_get_archetype_config(
     return get_archetype_config(archetype, "external_ssd")
 
 
-@peripheral_router.post("/external_ssd", description=peripheral_description)
+@peripheral_router.post(
+    "/external_ssd",
+    description=peripheral_description,
+    responses=NOT_FOUND,
+    **IMPACT_RESPONSE,
+)
 async def external_ssd_impact_from_configuration(
     external_ssd: ExternalSSD = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
@@ -175,7 +217,12 @@ async def external_ssd_impact_from_configuration(
     )
 
 
-@peripheral_router.get("/external_ssd", description=peripheral_description)
+@peripheral_router.get(
+    "/external_ssd",
+    description=peripheral_description,
+    responses=NOT_FOUND,
+    **IMPACT_RESPONSE,
+)
 async def external_ssd_impact_from_model(
     archetype: str = config.default_external_ssd,
     verbose: bool = True,
@@ -193,14 +240,18 @@ async def external_ssd_impact_from_model(
 
 
 @peripheral_router.get(
-    "/external_hdd/archetypes", description=all_archetype_user_terminals
+    "/external_hdd/archetypes",
+    description=all_archetype_user_terminals,
+    response_model=list[str],
 )
 async def external_hdd_get_all_archetype_name():
     return get_all_archetype_name("external_hdd")
 
 
 @peripheral_router.get(
-    "/external_hdd/archetype_config", description=get_archetype_config_desc
+    "/external_hdd/archetype_config",
+    description=get_archetype_config_desc,
+    responses=NOT_FOUND,
 )
 async def external_hdd_get_archetype_config(
     archetype: str = Query(examples=[config.default_external_hdd]),
@@ -208,7 +259,12 @@ async def external_hdd_get_archetype_config(
     return get_archetype_config(archetype, "external_hdd")
 
 
-@peripheral_router.post("/external_hdd", description=peripheral_description)
+@peripheral_router.post(
+    "/external_hdd",
+    description=peripheral_description,
+    responses=NOT_FOUND,
+    **IMPACT_RESPONSE,
+)
 async def external_hdd_impact_from_configuration(
     external_hdd: ExternalHDD = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
@@ -226,7 +282,12 @@ async def external_hdd_impact_from_configuration(
     )
 
 
-@peripheral_router.get("/external_hdd", description=peripheral_description)
+@peripheral_router.get(
+    "/external_hdd",
+    description=peripheral_description,
+    responses=NOT_FOUND,
+    **IMPACT_RESPONSE,
+)
 async def external_hdd_impact_from_model(
     archetype: str = config.default_external_hdd,
     verbose: bool = True,
@@ -244,14 +305,18 @@ async def external_hdd_impact_from_model(
 
 
 @peripheral_router.get(
-    "/vr_controller/archetypes", description=all_archetype_user_terminals
+    "/vr_controller/archetypes",
+    description=all_archetype_user_terminals,
+    response_model=list[str],
 )
 async def vr_controller_get_all_archetype_name():
     return get_all_archetype_name("vr_controller")
 
 
 @peripheral_router.get(
-    "/vr_controller/archetype_config", description=get_archetype_config_desc
+    "/vr_controller/archetype_config",
+    description=get_archetype_config_desc,
+    responses=NOT_FOUND,
 )
 async def vr_controller_get_archetype_config(
     archetype: str = Query(examples=[config.default_vr_controller]),
@@ -259,7 +324,12 @@ async def vr_controller_get_archetype_config(
     return get_archetype_config(archetype, "vr_controller")
 
 
-@peripheral_router.post("/vr_controller", description=peripheral_description)
+@peripheral_router.post(
+    "/vr_controller",
+    description=peripheral_description,
+    responses=NOT_FOUND,
+    **IMPACT_RESPONSE,
+)
 async def vr_controller_impact_from_configuration(
     vr_controller: VrController = Body(..., examples=[end_user_terminal]),
     verbose: bool = True,
@@ -277,7 +347,12 @@ async def vr_controller_impact_from_configuration(
     )
 
 
-@peripheral_router.get("/vr_controller", description=peripheral_description)
+@peripheral_router.get(
+    "/vr_controller",
+    description=peripheral_description,
+    responses=NOT_FOUND,
+    **IMPACT_RESPONSE,
+)
 async def vr_controller_impact_from_model(
     archetype: str = config.default_vr_controller,
     verbose: bool = True,

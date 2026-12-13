@@ -44,6 +44,7 @@ class CloudTest:
                 "gwp": self.gwp.to_dict(),
                 "pe": self.pe.to_dict(),
             },
+            "warnings": [],
         }
 
         assert res.json() == expected
@@ -176,7 +177,7 @@ async def test_fuzzy_match_variant_returns_200_with_warning():
 
 @pytest.mark.asyncio
 async def test_exact_match_has_no_warnings():
-    """An exact Azure match returns no top-level warnings key."""
+    """An exact Azure match returns an empty top-level warnings list."""
     transport = ASGITransport(app=app)
     async with AsyncClient(transport=transport, base_url="http://test") as ac:
         res = await ac.post(
@@ -184,7 +185,7 @@ async def test_exact_match_has_no_warnings():
             json={"provider": "azure", "instance_type": "e2ads_v5", "usage": {}},
         )
     assert res.status_code == 200
-    assert "warnings" not in res.json()
+    assert res.json()["warnings"] == []
 
 
 @pytest.mark.asyncio
