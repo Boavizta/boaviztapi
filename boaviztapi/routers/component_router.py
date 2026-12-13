@@ -4,6 +4,7 @@ from typing import List
 from fastapi import APIRouter, Body, HTTPException, Query, Request
 
 from boaviztapi.models.impact import Criteria
+from boaviztapi.routers.openapi_doc.responses import IMPACT_RESPONSE, NOT_FOUND
 from boaviztapi import config, data_dir
 from boaviztapi.routers.params import Duration
 from boaviztapi.dto.component import CPU, GPU, RAM, Disk, PowerSupply, Motherboard, Case
@@ -39,7 +40,9 @@ from boaviztapi.compute.verbose import verbose_component
 component_router = APIRouter(prefix="/v1/component", tags=["component"])
 
 
-@component_router.get("/all", description=all_component_categories)
+@component_router.get(
+    "/all", description=all_component_categories, response_model=dict[str, str]
+)
 async def all_routes(request: Request):
     return {
         name: request.url_for(route).path
@@ -56,13 +59,17 @@ async def all_routes(request: Request):
     }
 
 
-@component_router.get("/cpu/archetype", description=cpu_description)
+@component_router.get(
+    "/cpu/archetype", description=cpu_description, response_model=list[str]
+)
 async def cpu_all_archetype_name():
     archetype_lst = get_all_archetype_name("cpu")
     return archetype_lst
 
 
-@component_router.get("/cpu/archetype_config", description=cpu_description)
+@component_router.get(
+    "/cpu/archetype_config", description=cpu_description, responses=NOT_FOUND
+)
 async def cpu_archetype_config(
     archetype: str = Query(examples=[config.default_cpu]),
 ):
@@ -70,7 +77,9 @@ async def cpu_archetype_config(
     return archetype_config
 
 
-@component_router.post("/cpu", description=cpu_description)
+@component_router.post(
+    "/cpu", description=cpu_description, responses=NOT_FOUND, **IMPACT_RESPONSE
+)
 async def cpu_impact_bottom_up_from_configuration(
     cpu: CPU = Body(..., openapi_examples=components_examples_openapi["cpu"]),
     verbose: bool = True,
@@ -90,7 +99,9 @@ async def cpu_impact_bottom_up_from_configuration(
     )
 
 
-@component_router.get("/cpu", description=cpu_description)
+@component_router.get(
+    "/cpu", description=cpu_description, responses=NOT_FOUND, **IMPACT_RESPONSE
+)
 async def cpu_impact_bottom_up_from_model(
     verbose: bool = True,
     duration: Duration = config.default_duration,
@@ -109,19 +120,25 @@ async def cpu_impact_bottom_up_from_model(
     )
 
 
-@component_router.get("/gpu/archetype", description=gpu_description)
+@component_router.get(
+    "/gpu/archetype", description=gpu_description, response_model=list[str]
+)
 async def gpu_all_archetype_name():
     return get_all_archetype_name("gpu")
 
 
-@component_router.get("/gpu/archetype_config", description=gpu_description)
+@component_router.get(
+    "/gpu/archetype_config", description=gpu_description, responses=NOT_FOUND
+)
 async def gpu_archetype_config(
     archetype: str = Query(examples=[config.default_gpu]),
 ):
     return get_archetype_config(archetype, "gpu")
 
 
-@component_router.post("/gpu", description=gpu_description)
+@component_router.post(
+    "/gpu", description=gpu_description, responses=NOT_FOUND, **IMPACT_RESPONSE
+)
 async def gpu_impact_bottom_up_from_configuration(
     gpu: GPU = Body(..., openapi_examples=components_examples_openapi["gpu"]),
     verbose: bool = True,
@@ -141,7 +158,9 @@ async def gpu_impact_bottom_up_from_configuration(
     )
 
 
-@component_router.get("/gpu", description=gpu_description)
+@component_router.get(
+    "/gpu", description=gpu_description, responses=NOT_FOUND, **IMPACT_RESPONSE
+)
 async def gpu_impact_bottom_up_from_model(
     verbose: bool = True,
     duration: Duration = config.default_duration,
@@ -160,13 +179,17 @@ async def gpu_impact_bottom_up_from_model(
     )
 
 
-@component_router.get("/ram/archetype", description=ram_description)
+@component_router.get(
+    "/ram/archetype", description=ram_description, response_model=list[str]
+)
 async def ram_all_archetype_name():
     archetype_lst = get_all_archetype_name("ram")
     return archetype_lst
 
 
-@component_router.get("/ram/archetype_config", description=ram_description)
+@component_router.get(
+    "/ram/archetype_config", description=ram_description, responses=NOT_FOUND
+)
 async def ram_archetype_config(
     archetype: str = Query(examples=[config.default_ram]),
 ):
@@ -174,7 +197,9 @@ async def ram_archetype_config(
     return archetype_config
 
 
-@component_router.post("/ram", description=ram_description)
+@component_router.post(
+    "/ram", description=ram_description, responses=NOT_FOUND, **IMPACT_RESPONSE
+)
 async def ram_impact_bottom_up_from_configuration(
     ram: RAM = Body(..., openapi_examples=components_examples_openapi["ram"]),
     verbose: bool = True,
@@ -194,7 +219,9 @@ async def ram_impact_bottom_up_from_configuration(
     )
 
 
-@component_router.get("/ram", description=ram_description)
+@component_router.get(
+    "/ram", description=ram_description, responses=NOT_FOUND, **IMPACT_RESPONSE
+)
 async def ram_impact_bottom_up_from_model(
     verbose: bool = True,
     duration: Duration = config.default_duration,
@@ -213,13 +240,17 @@ async def ram_impact_bottom_up_from_model(
     )
 
 
-@component_router.get("/ssd/archetype", description=ssd_description)
+@component_router.get(
+    "/ssd/archetype", description=ssd_description, response_model=list[str]
+)
 async def ssd_all_archetype_name():
     archetype_lst = get_all_archetype_name("ssd")
     return archetype_lst
 
 
-@component_router.get("/ssd/archetype_config", description=ssd_description)
+@component_router.get(
+    "/ssd/archetype_config", description=ssd_description, responses=NOT_FOUND
+)
 async def ssd_archetype_config(
     archetype: str = Query(examples=[config.default_ssd]),
 ):
@@ -227,7 +258,9 @@ async def ssd_archetype_config(
     return archetype_config
 
 
-@component_router.post("/ssd", description=ssd_description)
+@component_router.post(
+    "/ssd", description=ssd_description, responses=NOT_FOUND, **IMPACT_RESPONSE
+)
 async def ssd_disk_impact_bottom_up_from_configuration(
     disk: Disk = Body(..., openapi_examples=components_examples_openapi["ssd"]),
     verbose: bool = True,
@@ -248,7 +281,9 @@ async def ssd_disk_impact_bottom_up_from_configuration(
     )
 
 
-@component_router.get("/ssd", description=ssd_description)
+@component_router.get(
+    "/ssd", description=ssd_description, responses=NOT_FOUND, **IMPACT_RESPONSE
+)
 async def ssd_disk_impact_bottom_up_from_model(
     verbose: bool = True,
     duration: Duration = config.default_duration,
@@ -269,13 +304,17 @@ async def ssd_disk_impact_bottom_up_from_model(
     )
 
 
-@component_router.get("/hdd/archetype", description=hdd_description)
+@component_router.get(
+    "/hdd/archetype", description=hdd_description, response_model=list[str]
+)
 async def hdd_all_archetype_name():
     archetype_lst = get_all_archetype_name("hdd")
     return archetype_lst
 
 
-@component_router.get("/hdd/archetype_config", description=hdd_description)
+@component_router.get(
+    "/hdd/archetype_config", description=hdd_description, responses=NOT_FOUND
+)
 async def hdd_archetype_config(
     archetype: str = Query(examples=[config.default_hdd]),
 ):
@@ -283,7 +322,9 @@ async def hdd_archetype_config(
     return archetype_config
 
 
-@component_router.post("/hdd", description=hdd_description)
+@component_router.post(
+    "/hdd", description=hdd_description, responses=NOT_FOUND, **IMPACT_RESPONSE
+)
 async def hdd_disk_impact_bottom_up_from_configuration(
     disk: Disk = Body(..., openapi_examples=components_examples_openapi["hdd"]),
     verbose: bool = True,
@@ -304,7 +345,9 @@ async def hdd_disk_impact_bottom_up_from_configuration(
     )
 
 
-@component_router.get("/hdd", description=hdd_description)
+@component_router.get(
+    "/hdd", description=hdd_description, responses=NOT_FOUND, **IMPACT_RESPONSE
+)
 async def hdd_disk_impact_bottom_up_from_model(
     verbose: bool = True,
     duration: Duration = config.default_duration,
@@ -325,14 +368,20 @@ async def hdd_disk_impact_bottom_up_from_model(
     )
 
 
-@component_router.get("/motherboard/archetype", description=motherboard_description)
+@component_router.get(
+    "/motherboard/archetype",
+    description=motherboard_description,
+    response_model=list[str],
+)
 async def motherboard_all_archetype_name():
     archetype_lst = get_all_archetype_name("motherboard")
     return archetype_lst
 
 
 @component_router.get(
-    "/motherboard/archetype_config", description=motherboard_description
+    "/motherboard/archetype_config",
+    description=motherboard_description,
+    responses=NOT_FOUND,
 )
 async def motherboard_archetype_config(
     archetype: str = Query(examples=[config.default_motherboard]),
@@ -341,7 +390,9 @@ async def motherboard_archetype_config(
     return archetype_config
 
 
-@component_router.post("/motherboard", description=motherboard_description)
+@component_router.post(
+    "/motherboard", description=motherboard_description, **IMPACT_RESPONSE
+)
 async def motherboard_impact_bottom_up_from_configuration(
     motherboard: Motherboard = Body(
         ..., openapi_examples=components_examples_openapi["motherboard"]
@@ -360,7 +411,9 @@ async def motherboard_impact_bottom_up_from_configuration(
     )
 
 
-@component_router.get("/motherboard", description=motherboard_description)
+@component_router.get(
+    "/motherboard", description=motherboard_description, **IMPACT_RESPONSE
+)
 async def motherboard_impact_bottom_up_from_model(
     verbose: bool = True,
     duration: Duration = config.default_duration,
@@ -376,14 +429,20 @@ async def motherboard_impact_bottom_up_from_model(
     )
 
 
-@component_router.get("/power_supply/archetype", description=power_supply_description)
+@component_router.get(
+    "/power_supply/archetype",
+    description=power_supply_description,
+    response_model=list[str],
+)
 async def power_supply_all_archetype_name():
     archetype_lst = get_all_archetype_name("power_supply")
     return archetype_lst
 
 
 @component_router.get(
-    "/power_supply/archetype_config", description=power_supply_description
+    "/power_supply/archetype_config",
+    description=power_supply_description,
+    responses=NOT_FOUND,
 )
 async def power_supply_archetype_config(
     archetype: str = Query(examples=[config.default_power_supply]),
@@ -392,7 +451,12 @@ async def power_supply_archetype_config(
     return archetype_config
 
 
-@component_router.post("/power_supply", description=power_supply_description)
+@component_router.post(
+    "/power_supply",
+    description=power_supply_description,
+    responses=NOT_FOUND,
+    **IMPACT_RESPONSE,
+)
 async def power_supply_impact_bottom_up_from_configuration(
     power_supply: PowerSupply = Body(
         ..., openapi_examples=components_examples_openapi["power_supply"]
@@ -417,7 +481,12 @@ async def power_supply_impact_bottom_up_from_configuration(
     )
 
 
-@component_router.get("/power_supply", description=power_supply_description)
+@component_router.get(
+    "/power_supply",
+    description=power_supply_description,
+    responses=NOT_FOUND,
+    **IMPACT_RESPONSE,
+)
 async def power_supply_impact_bottom_up_from_model(
     verbose: bool = True,
     duration: Duration = config.default_duration,
@@ -439,13 +508,17 @@ async def power_supply_impact_bottom_up_from_model(
     )
 
 
-@component_router.get("/case/archetype", description=case_description)
+@component_router.get(
+    "/case/archetype", description=case_description, response_model=list[str]
+)
 async def case_all_archetype_name():
     archetype_lst = get_all_archetype_name("case")
     return archetype_lst
 
 
-@component_router.get("/case/archetype_config", description=case_description)
+@component_router.get(
+    "/case/archetype_config", description=case_description, responses=NOT_FOUND
+)
 async def case_archetype_config(
     archetype: str = Query(examples=[config.default_case]),
 ):
@@ -453,7 +526,9 @@ async def case_archetype_config(
     return archetype_config
 
 
-@component_router.post("/case", description=case_description)
+@component_router.post(
+    "/case", description=case_description, responses=NOT_FOUND, **IMPACT_RESPONSE
+)
 async def case_impact_bottom_up_from_configuration(
     case: Case = Body(..., openapi_examples=components_examples_openapi["case"]),
     verbose: bool = True,
@@ -473,7 +548,9 @@ async def case_impact_bottom_up_from_configuration(
     )
 
 
-@component_router.get("/case", description=case_description)
+@component_router.get(
+    "/case", description=case_description, responses=NOT_FOUND, **IMPACT_RESPONSE
+)
 async def case_impact_bottom_up_from_model(
     verbose: bool = True,
     duration: Duration = config.default_duration,
@@ -511,8 +588,9 @@ async def component_impact_bottom_up(
             "verbose": verbose_component(
                 component=component, selected_criteria=criteria, duration=duration
             ),
+            "warnings": [],
         }
-    return {"impacts": impacts}
+    return {"impacts": impacts, "warnings": []}
 
 
 def get_all_archetype_name(name: str):

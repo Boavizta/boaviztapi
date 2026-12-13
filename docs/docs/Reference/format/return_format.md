@@ -25,6 +25,10 @@ The API returns the impacts in a JSON dictionary format. The impacts are returne
 }
 ```
 
+## Warnings
+
+Every impact response has a top-level `warnings` list, empty when there is nothing to report. For example, a cloud instance found by fuzzy matching adds `"Instance 'x' not found; using closest match 'y' (fuzzy match)"`.
+
 ## Verbose
 
 If verbose is set to true, the response will contain more information about the impacts. In the case of a device, the impacts for each component will be returned.

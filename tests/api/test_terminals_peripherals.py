@@ -26,7 +26,8 @@ async def test_laptop():
                 "unit": "kg U235 eq.",
                 "use": {"max": 3446.0, "min": 0.05643, "value": 900.0},
             }
-        }
+        },
+        "warnings": [],
     }
 
 
@@ -57,7 +58,8 @@ async def test_desktop():
                     ],
                 },
             }
-        }
+        },
+        "warnings": [],
     }
 
 
@@ -149,6 +151,7 @@ async def test_smartphone():
                 "value": 0.3,
             },
         },
+        "warnings": [],
     }
 
 
@@ -211,6 +214,7 @@ async def test_box():
                 "value": 1.0,
             },
         },
+        "warnings": [],
     }
 
 
@@ -276,6 +280,7 @@ async def test_tv_archetype_perso():
                 "value": 0.3,
             },
         },
+        "warnings": [],
     }
 
 
@@ -342,6 +347,7 @@ async def test_tv_archetype_perso_duration():
                 "value": 0.3,
             },
         },
+        "warnings": [],
     }
 
 

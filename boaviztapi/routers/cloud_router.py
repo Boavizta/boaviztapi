@@ -3,6 +3,7 @@ from typing import List, Optional
 from fastapi import APIRouter, Query, Body, HTTPException
 
 from boaviztapi.models.impact import Criteria
+from boaviztapi.routers.openapi_doc.responses import IMPACT_RESPONSE, NOT_FOUND
 from boaviztapi import config
 from boaviztapi.routers.params import Duration
 from boaviztapi.dto.device import Cloud
@@ -48,7 +49,9 @@ def resolve_instance_archetype(
     return arch, warning
 
 
-@cloud_router.get("/instance/instance_config", description=get_instance_config)
+@cloud_router.get(
+    "/instance/instance_config", description=get_instance_config, responses=NOT_FOUND
+)
 async def get_archetype_config(
     provider: str = Query(
         config.default_cloud_provider, examples=[config.default_cloud_provider]
@@ -61,7 +64,12 @@ async def get_archetype_config(
     return result
 
 
-@cloud_router.post("/instance", description=cloud_provider_description)
+@cloud_router.post(
+    "/instance",
+    description=cloud_provider_description,
+    responses=NOT_FOUND,
+    **IMPACT_RESPONSE,
+)
 async def instance_cloud_impact_from_configuration(
     cloud_instance: Cloud = Body(..., examples=[cloud_example]),
     verbose: bool = True,
@@ -82,7 +90,12 @@ async def instance_cloud_impact_from_configuration(
     )
 
 
-@cloud_router.get("/instance", description=cloud_provider_description)
+@cloud_router.get(
+    "/instance",
+    description=cloud_provider_description,
+    responses=NOT_FOUND,
+    **IMPACT_RESPONSE,
+)
 async def instance_cloud_impact_from_model(
     provider: str = Query(
         config.default_cloud_provider, examples=[config.default_cloud_provider]
@@ -108,7 +121,12 @@ async def instance_cloud_impact_from_model(
     )
 
 
-@cloud_router.get("/instance/all_instances", description=all_default_cloud_instances)
+@cloud_router.get(
+    "/instance/all_instances",
+    description=all_default_cloud_instances,
+    responses=NOT_FOUND,
+    response_model=list[str],
+)
 async def server_get_all_archetype_name(provider: str = Query(examples=["aws"])):
     csv_path = get_cloud_provider_csv(provider)
     if not csv_path:
@@ -119,7 +137,11 @@ async def server_get_all_archetype_name(provider: str = Query(examples=["aws"]))
     return get_device_archetype_lst(csv_path)
 
 
-@cloud_router.get("/instance/all_providers", description=all_default_cloud_providers)
+@cloud_router.get(
+    "/instance/all_providers",
+    description=all_default_cloud_providers,
+    response_model=list[str],
+)
 async def server_get_all_provider_name():
     return list_cloud_providers()
 
@@ -143,6 +165,5 @@ async def cloud_instance_impact(
         result["verbose"] = verbose_cloud(
             cloud_instance, selected_criteria=criteria, duration=duration
         )
-    if warning:
-        result["warnings"] = [warning]
+    result["warnings"] = [warning] if warning else []
     return result
