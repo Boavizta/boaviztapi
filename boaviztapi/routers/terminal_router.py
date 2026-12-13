@@ -1,7 +1,7 @@
 import os
 from typing import List
 
-from fastapi import APIRouter, Query, Body, HTTPException
+from fastapi import APIRouter, Query, Body, HTTPException, Request
 
 from boaviztapi.models.impact import Criteria
 from boaviztapi import config, data_dir
@@ -35,15 +35,18 @@ terminal_router = APIRouter(prefix="/v1/terminal", tags=["terminal"])
 
 
 @terminal_router.get("/all", description=all_terminal_categories)
-async def terminal_get_all_categories():
+async def terminal_get_all_categories(request: Request):
     return {
-        "laptop": "v1/terminal/laptop",
-        "desktop": "v1/terminal/desktop",
-        "smartphone": "v1/terminal/smartphone",
-        "television": "v1/terminal/television",
-        "tablet": "v1/terminal/tablet",
-        "box": "v1/terminal/box",
-        "vr_headset": "v1/terminal/vr_headset",
+        name: request.url_for(f"{name}_impact_from_model").path
+        for name in (
+            "laptop",
+            "desktop",
+            "smartphone",
+            "television",
+            "tablet",
+            "box",
+            "vr_headset",
+        )
     }
 
 

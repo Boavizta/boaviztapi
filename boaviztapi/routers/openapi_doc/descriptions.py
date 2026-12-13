@@ -33,6 +33,7 @@ all_archetype_user_terminals = (
     "# ✔️ Get all the available user terminal archetype for a given user terminal name\n"
 )
 all_terminal_categories = "# ✔️ Get all the available user terminal router\n"
+all_component_categories = "# ✔️ Get all the available component router\n"
 all_peripheral_categories = "# ✔️ Get all the available user peripheral router\n"
 all_user_terminal_subcategories = (
     "# ✔️ Get all the available user terminal subcategories\n"

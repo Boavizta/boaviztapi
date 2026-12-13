@@ -1,5 +1,5 @@
 from typing import List
-from fastapi import APIRouter, Query, Body
+from fastapi import APIRouter, Query, Body, Request
 
 from boaviztapi.models.impact import Criteria
 from boaviztapi import config
@@ -28,13 +28,16 @@ peripheral_router = APIRouter(prefix="/v1/peripheral", tags=["peripheral"])
 
 
 @peripheral_router.get("/all", description=all_peripheral_categories)
-async def peripheral_get_all_categories():
+async def peripheral_get_all_categories(request: Request):
     return {
-        "monitor": "v1/peripheral/monitor",
-        "usb_stick": "v1/peripheral/usb_stick",
-        "external_ssd": "v1/peripheral/external_ssd",
-        "external_hdd": "v1/peripheral/external_hdd",
-        "vr_controller": "v1/peripheral/vr_controller",
+        name: request.url_for(f"{name}_impact_from_model").path
+        for name in (
+            "monitor",
+            "usb_stick",
+            "external_ssd",
+            "external_hdd",
+            "vr_controller",
+        )
     }
 
 
