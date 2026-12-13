@@ -24,12 +24,9 @@ NOT_IMPACT = {"/v1/component/all", "/v1/terminal/all", "/v1/peripheral/all"}
 
 UNKNOWN_PARAMS = ("archetype", "provider", "instance_type", "cpu_name", "gpu_name")
 
-# Motherboard: pre-existing 500s, same bug as KNOWN_BROKEN in test_all_routes.py
-# (no motherboard archetype data). Drop them once fixed.
-BROKEN_404 = {("get", "/v1/component/motherboard/archetype_config")}
 # vr_headset: the test data has no archetype for it on purpose
 # (test_archetypes_list_is_empty_list_when_none), so its default lookup 404s.
-SKIP_IMPACT = {"/v1/component/motherboard", "/v1/terminal/vr_headset"}
+SKIP_IMPACT = {"/v1/terminal/vr_headset"}
 
 
 def operations():
@@ -87,7 +84,7 @@ async def test_every_route_answering_404_documents_it():
             if res.status_code == 404:
                 answered_404.add((method, path))
 
-    assert answered_404 == declared_404 - BROKEN_404
+    assert answered_404 == declared_404
 
 
 @pytest.mark.asyncio

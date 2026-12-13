@@ -43,9 +43,14 @@ def mapper_power_supply(
     return power_supply_component
 
 
-def mapper_motherboard(motherboard_dto: Motherboard) -> ComponentMotherboard:
-    motherboard_component = ComponentMotherboard()
-    motherboard_component.usage = mapper_usage(motherboard_dto.usage or Usage())
+def mapper_motherboard(
+    motherboard_dto: Motherboard,
+    archetype=get_component_archetype(config.default_motherboard, "motherboard"),
+) -> ComponentMotherboard:
+    motherboard_component = ComponentMotherboard(archetype=archetype)
+    motherboard_component.usage = mapper_usage(
+        motherboard_dto.usage or Usage(), archetype=archetype.get("USAGE")
+    )
 
     if motherboard_dto.units is not None:
         motherboard_component.units.set_input(motherboard_dto.units)
