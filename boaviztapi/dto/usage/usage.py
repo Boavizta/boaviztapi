@@ -1,4 +1,4 @@
-from typing import Optional, List, Union
+from typing import Annotated, Optional, List, Union
 
 from pydantic import Field
 
@@ -15,8 +15,8 @@ from boaviztapi.data.factor_provider import get_available_countries
 
 
 class WorkloadTime(BaseDTO):
-    time_percentage: float = None
-    load_percentage: float = None
+    time_percentage: float = Field(default=None, ge=0)
+    load_percentage: float = Field(default=None, ge=0)
 
 
 class ElecFactors(BaseDTO):
@@ -45,25 +45,27 @@ class ElecFactors(BaseDTO):
 
 
 class Usage(BaseDTO):
-    use_time_ratio: Optional[float] = None
+    use_time_ratio: Optional[float] = Field(default=None, ge=0)
 
-    hours_life_time: Optional[float] = None
+    hours_life_time: Optional[float] = Field(default=None, ge=0)
 
-    avg_power: Optional[float] = None
-    time_workload: Optional[Union[float, List[WorkloadTime]]] = None
+    avg_power: Optional[float] = Field(default=None, ge=0)
+    time_workload: Optional[
+        Union[Annotated[float, Field(ge=0)], List[WorkloadTime]]
+    ] = None
 
     usage_location: Optional[str] = None
     elec_factors: Optional[ElecFactors] = ElecFactors()
 
 
 class UsageServer(Usage):
-    other_consumption_ratio: Optional[float] = None
+    other_consumption_ratio: Optional[float] = Field(default=None, ge=0)
     # Load of the GPUs in %, 65% by default (see gpu_usage_archetype)
     gpu_time_workload: Optional[float] = Field(default=None, ge=0, le=100)
 
 
 class UsageCloud(UsageServer):
-    instance_per_server: Optional[int] = None
+    instance_per_server: Optional[int] = Field(default=None, ge=0)
     region: Optional[str] = None
 
 

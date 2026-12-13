@@ -12,6 +12,12 @@ async def _get(url):
         return await ac.get(url)
 
 
+async def _post(url, body):
+    transport = ASGITransport(app=app, raise_app_exceptions=False)
+    async with AsyncClient(transport=transport, base_url="http://test") as ac:
+        return await ac.post(url, json=body)
+
+
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
     "url",
@@ -68,3 +74,9 @@ async def test_cloud_regions_known_provider_still_200():
     res = await _get("/v1/utils/cloud_regions?provider=aws")
     assert res.status_code == 200
     assert res.json()
+
+
+@pytest.mark.asyncio
+async def test_negative_core_units_is_422():
+    res = await _post("/v1/component/cpu", {"core_units": -3})
+    assert res.status_code == 422

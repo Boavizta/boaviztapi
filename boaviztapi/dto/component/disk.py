@@ -1,5 +1,7 @@
 from typing import Optional
 
+from pydantic import Field
+
 
 from boaviztapi import config
 from boaviztapi.dto.component import ComponentDTO
@@ -10,11 +12,11 @@ from boaviztapi.data.archetype import get_component_archetype
 
 class Disk(ComponentDTO):
     type: Optional[str] = None
-    capacity: Optional[int] = None
-    density: Optional[float] = None
+    capacity: Optional[int] = Field(default=None, ge=0)
+    density: Optional[float] = Field(default=None, ge=0)
     manufacturer: Optional[str] = None
     model: Optional[str] = None
-    layers: Optional[int] = None
+    layers: Optional[int] = Field(default=None, ge=0)
 
 
 def mapper_ssd(

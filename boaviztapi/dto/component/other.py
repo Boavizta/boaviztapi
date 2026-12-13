@@ -1,5 +1,7 @@
 from typing import Optional
 
+from pydantic import Field
+
 from boaviztapi import config
 from boaviztapi.dto.component import ComponentDTO
 from boaviztapi.dto.usage.usage import mapper_usage, Usage
@@ -12,7 +14,7 @@ from boaviztapi.data.archetype import get_component_archetype
 
 
 class PowerSupply(ComponentDTO):
-    unit_weight: Optional[float] = None
+    unit_weight: Optional[float] = Field(default=None, ge=0)
 
 
 class Motherboard(ComponentDTO):
