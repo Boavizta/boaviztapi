@@ -44,18 +44,8 @@ jobs:
           --additional-properties=packageVersion=$(poetry version -s)
         sudo chown -R "$(whoami):$(whoami)" boaviztapi_sdk
 
-    - name: Manually fix generated properties
-      working-directory: boaviztapi_sdk
-      run: |
-        DESCRIPTION="BoaviztAPI SDK"
-        LONG_DESCRIPTION="BoaviztAPI SDK for Python applications."
-        sed -i "s/long_description=.*/long_description=\"${DESCRIPTION}\",/" setup.py
-        sed -i "s/author=.*/author=\"Boavizta\",/" setup.py
-        sed -i "s/author_email=.*/author_email=\"open-source@boavizta.org\",/" setup.py
-        sed -i '/    &lt;p&gt;.*/d' setup.py
-        sed -i '/    """.*/d' setup.py
-        sed -i "s/BOAVIZTAPI - DEMO/${LONG_DESCRIPTION}/" setup.py
-        sed -i "s/BOAVIZTAPI - DEMO/${LONG_DESCRIPTION}/" pyproject.toml
+    - name: Fix generated SDK metadata
+      run: python3 scripts/fix_sdk_metadata.py boaviztapi_sdk
 
     - name: Build package
       working-directory: boaviztapi_sdk
