@@ -7,10 +7,6 @@ pytest_plugins = ("pytest_asyncio",)
 
 ALL_ROUTES = ["/v1/component/all", "/v1/terminal/all", "/v1/peripheral/all"]
 
-# Pre-existing: GET /v1/component/motherboard with defaults crashes in
-# Impact.allocate (hours_life_time is None). Drop it here once fixed.
-KNOWN_BROKEN = {"/v1/component/motherboard": 500}
-
 
 async def get_links(ac, url):
     res = await ac.get(url)
@@ -53,4 +49,4 @@ async def test_all_links_answer_200_on_real_data(url):
         }
 
     failing = {link: code for link, code in statuses.items() if code != 200}
-    assert failing == {k: v for k, v in KNOWN_BROKEN.items() if k in statuses}
+    assert failing == {}

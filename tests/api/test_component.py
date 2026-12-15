@@ -1410,3 +1410,29 @@ async def test_cpu_exact_name_wins_over_longer_names():
 
     assert res.status_code == 200
     assert res.json()["verbose"]["name"]["value"] == "Intel Xeon E5-2670"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "url",
+    [
+        "/v1/component/motherboard",
+        "/v1/component/motherboard?duration=8760",
+        "/v1/component/motherboard/archetype",
+        "/v1/component/motherboard/archetype_config?archetype=DEFAULT",
+    ],
+)
+async def test_motherboard_get_routes_are_200(url):
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as ac:
+        res = await ac.get(url)
+    assert res.status_code == 200
+
+
+@pytest.mark.asyncio
+async def test_motherboard_post_empty_body_uses_archetype():
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as ac:
+        res = await ac.post("/v1/component/motherboard?verbose=true", json={})
+    assert res.status_code == 200
+    assert res.json()["verbose"]["duration"]["value"] == 26280

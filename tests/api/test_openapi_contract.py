@@ -24,12 +24,9 @@ NOT_IMPACT = {"/v1/component/all", "/v1/terminal/all", "/v1/peripheral/all"}
 
 UNKNOWN_PARAMS = ("archetype", "provider", "instance_type", "cpu_name", "gpu_name")
 
-# Motherboard: pre-existing 500s, same bug as KNOWN_BROKEN in test_all_routes.py
-# (no motherboard archetype data). Drop them once fixed.
-BROKEN_404 = {("get", "/v1/component/motherboard/archetype_config")}
 # vr_headset: the test data has no archetype for it on purpose
 # (test_archetypes_list_is_empty_list_when_none), so its default lookup 404s.
-SKIP_IMPACT = {"/v1/component/motherboard", "/v1/terminal/vr_headset"}
+SKIP_IMPACT = {"/v1/terminal/vr_headset"}
 
 
 def operations():
@@ -87,7 +84,7 @@ async def test_every_route_answering_404_documents_it():
             if res.status_code == 404:
                 answered_404.add((method, path))
 
-    assert answered_404 == declared_404 - BROKEN_404
+    assert answered_404 == declared_404
 
 
 @pytest.mark.asyncio
@@ -106,3 +103,35 @@ async def test_impact_responses_have_warnings_and_verbose_only_on_demand():
                 assert ("verbose" in body) is verbose, path
                 checked += 1
     assert checked == 2 * (len(impact_paths()) - len(SKIP_IMPACT))
+
+
+AMBIGUOUS_NAME_ROUTES = [
+    ("post", "/v1/component/cpu", {"name": "xeon e5-2670"}),
+    ("post", "/v1/component/gpu", {"name": "a100"}),
+    ("post", "/v1/server/", {"configuration": {"cpu": {"name": "xeon e5-2670"}}}),
+    ("get", "/v1/utils/name_to_cpu?cpu_name=xeon e5-2670", None),
+    ("get", "/v1/utils/name_to_gpu?gpu_name=a100", None),
+]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("method, url, body", AMBIGUOUS_NAME_ROUTES)
+async def test_ambiguous_name_422_is_documented(method, url, body):
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as ac:
+        if method == "post":
+            res = await ac.post(url, json=body)
+        else:
+            res = await ac.get(url)
+    assert res.status_code == 422
+    assert set(res.json()) == {"detail", "candidates"}
+
+    path = url.split("?")[0]
+    schema = app.openapi()["paths"][path][method]["responses"]["422"]["content"][
+        "application/json"
+    ]["schema"]
+    validation, ambiguous = schema["anyOf"]
+    assert validation == {"$ref": "#/components/schemas/HTTPValidationError"}
+    assert ambiguous["title"] == "AmbiguousName"
+    assert set(ambiguous["required"]) == {"detail", "candidates"}
+    assert "HTTPValidationError" in app.openapi()["components"]["schemas"]

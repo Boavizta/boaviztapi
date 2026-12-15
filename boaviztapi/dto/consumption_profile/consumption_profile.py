@@ -20,7 +20,7 @@ class ConsumptionProfile(BaseDTO):
 
 
 class ConsumptionProfileCPU(ConsumptionProfile):
-    cpu: CPU = None
+    cpu: CPU = Field(default_factory=CPU)
 
 
 def mapper_cp(cp_dto: ConsumptionProfile) -> CPUConsumptionProfileModel:

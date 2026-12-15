@@ -4,7 +4,11 @@ from typing import List
 from fastapi import APIRouter, Body, HTTPException, Query, Request
 
 from boaviztapi.models.impact import Criteria
-from boaviztapi.routers.openapi_doc.responses import IMPACT_RESPONSE, NOT_FOUND
+from boaviztapi.routers.openapi_doc.responses import (
+    IMPACT_RESPONSE,
+    NOT_FOUND,
+    AMBIGUOUS_NAME,
+)
 from boaviztapi import config, data_dir
 from boaviztapi.routers.params import Duration
 from boaviztapi.dto.component import CPU, GPU, RAM, Disk, PowerSupply, Motherboard, Case
@@ -78,7 +82,10 @@ async def cpu_archetype_config(
 
 
 @component_router.post(
-    "/cpu", description=cpu_description, responses=NOT_FOUND, **IMPACT_RESPONSE
+    "/cpu",
+    description=cpu_description,
+    responses={**NOT_FOUND, **AMBIGUOUS_NAME},
+    **IMPACT_RESPONSE,
 )
 async def cpu_impact_bottom_up_from_configuration(
     cpu: CPU = Body(..., openapi_examples=components_examples_openapi["cpu"]),
@@ -137,7 +144,10 @@ async def gpu_archetype_config(
 
 
 @component_router.post(
-    "/gpu", description=gpu_description, responses=NOT_FOUND, **IMPACT_RESPONSE
+    "/gpu",
+    description=gpu_description,
+    responses={**NOT_FOUND, **AMBIGUOUS_NAME},
+    **IMPACT_RESPONSE,
 )
 async def gpu_impact_bottom_up_from_configuration(
     gpu: GPU = Body(..., openapi_examples=components_examples_openapi["gpu"]),

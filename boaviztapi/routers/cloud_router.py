@@ -107,7 +107,7 @@ async def instance_cloud_impact_from_model(
     duration: Duration = config.default_duration,
     criteria: List[Criteria] = Query(config.default_criteria),
 ):
-    cloud_instance = Cloud()
+    cloud_instance = Cloud(provider=provider, instance_type=instance_type)
     cloud_instance.usage = {}
     instance_archetype, warning = resolve_instance_archetype(instance_type, provider)
     instance_model = mapper_cloud_instance(cloud_instance, archetype=instance_archetype)

@@ -4,7 +4,11 @@ from typing import List
 from fastapi import APIRouter, Body, HTTPException, Query
 
 from boaviztapi.models.impact import Criteria
-from boaviztapi.routers.openapi_doc.responses import IMPACT_RESPONSE, NOT_FOUND
+from boaviztapi.routers.openapi_doc.responses import (
+    IMPACT_RESPONSE,
+    NOT_FOUND,
+    AMBIGUOUS_NAME,
+)
 from boaviztapi import config, data_dir
 from boaviztapi.routers.params import Duration
 from boaviztapi.dto.device import Server
@@ -73,7 +77,7 @@ async def server_impact_from_model(
 @server_router.post(
     "/",
     description=server_impact_by_config_description,
-    responses=NOT_FOUND,
+    responses={**NOT_FOUND, **AMBIGUOUS_NAME},
     **IMPACT_RESPONSE,
 )
 async def server_impact_from_configuration(
