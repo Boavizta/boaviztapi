@@ -58,6 +58,25 @@ class Usage(BaseDTO):
     elec_factors: Optional[ElecFactors] = ElecFactors()
 
 
+class UsageStorage(Usage):
+    storage: Annotated[float, Field(ge=0, description="Stored data in GB")]
+    hours_electrical_consumption: Annotated[
+        Optional[float],
+        Field(
+            ge=0,
+            le=24,
+            description="Hours per day the disk is powered on (use_time_ratio = hours / 24)",
+        ),
+    ] = None
+    avg_power: Annotated[
+        Optional[float],
+        Field(
+            ge=0,
+            description="Power in W of the whole reference disk, scaled by the allocation",
+        ),
+    ] = None
+
+
 class UsageServer(Usage):
     other_consumption_ratio: Optional[float] = Field(default=None, ge=0)
     # Load of the GPUs in %, 65% by default (see gpu_usage_archetype)
